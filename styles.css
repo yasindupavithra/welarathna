@@ -1,0 +1,2346 @@
+/* ==========================================================================
+   Welarathna Tharushi — Minimalist Therapeutic Sanctuary Design System
+   Designed for low cognitive load, visual calm, and emotional safety.
+   ========================================================================== */
+
+:root {
+  /* Soothing Natural Surfaces (Zero harsh pure-white glare) */
+  --bg-canvas: #F6F4EE;
+  --bg-surface: #FCFBF8;
+  --bg-linen: #EFECE3;
+  --bg-stone: #E7E3D8;
+  --bg-sage-mist: #E8EFE9;
+  --bg-sage-soft: #DCE7DF;
+  --bg-twilight: #263930;
+
+  /* Botanical Sage & Warm Clay Accents */
+  --sage-900: #1F3028;
+  --sage-800: #2C4438;
+  --sage-700: #3B5A4B;
+  --sage-600: #4D7160;
+  --sage-400: #88A896;
+  --sage-300: #B9CCBF;
+  --sage-disabled: #B8C5BD;
+
+  --clay-700: #766352;
+  --clay-500: #9A8672;
+  --warm-amber: #D9B779;
+
+  /* Gentle Low-Strain Reading Ink */
+  --text-ink: #23322B;
+  --text-body: #52625A;
+  --text-muted: #7B8981;
+
+  /* Hairlines & Soft Diffused Shadows */
+  --border-hairline: rgba(35, 50, 43, 0.08);
+  --border-input: #DFDBD0;
+  --shadow-whisper: 0 20px 50px -28px rgba(31, 48, 40, 0.11);
+  --shadow-float: 0 24px 54px -22px rgba(31, 48, 40, 0.16);
+
+  /* Organic Radii */
+  --radius-2xl: 32px;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 13px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1160px, calc(100% - 2.75rem));
+  margin-inline: auto;
+}
+
+/* Soft Ambient Canvas Glows */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.55;
+}
+
+.orb-sage {
+  width: 540px;
+  height: 540px;
+  top: -140px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(167, 198, 179, 0.45), transparent 70%);
+}
+
+.orb-sand {
+  width: 520px;
+  height: 520px;
+  top: 380px;
+  left: -150px;
+  background: radial-gradient(circle, rgba(226, 211, 185, 0.48), transparent 70%);
+}
+
+/* Shared Typography Helpers */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--clay-700);
+  margin-bottom: 0.6rem;
+}
+
+.serif-heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.05rem, 3.3vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--sage-900);
+}
+
+.section-heading-center {
+  text-align: center;
+  max-width: 610px;
+  margin: 0 auto 2.5rem;
+}
+
+.section-subtext {
+  margin: 0;
+  font-size: 0.97rem;
+  color: var(--text-body);
+}
+
+/* ==========================================================================
+   Minimal Floating Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(246, 244, 238, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(35, 50, 43, 0.05);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 78px;
+}
+
+.brand {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--sage-900);
+}
+
+.brand-leaf {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-sage-mist);
+  color: var(--sage-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(59, 90, 75, 0.14);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--sage-900);
+}
+
+.brand-sub {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-top: 0.16rem;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-body);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--sage-800);
+}
+
+.btn-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--sage-700);
+  color: #FCFBF8;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.22s ease, transform 0.2s ease;
+}
+
+.btn-nav-cta:hover {
+  background: var(--sage-800);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   SECTION 1: Calm Sanctuary Hero
+   ========================================================================== */
+.hero-sanctuary {
+  padding-block: 3.1rem 4.2rem;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Gentle 8-second Breathing Indicator */
+.breath-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 0.95rem 0.42rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-whisper);
+}
+
+.breath-halo {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--sage-600);
+  box-shadow: 0 0 0 0 rgba(77, 113, 96, 0.35);
+  animation: calmBreath 8s ease-in-out infinite;
+}
+
+@keyframes calmBreath {
+  0%, 100% {
+    transform: scale(0.88);
+    box-shadow: 0 0 0 2px rgba(77, 113, 96, 0.14);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 8px rgba(77, 113, 96, 0.18);
+    opacity: 1;
+  }
+}
+
+.breath-text {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.hero-content .eyebrow {
+  display: block;
+}
+
+.hero-title {
+  margin: 0.15rem 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.65rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--sage-900);
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--sage-700);
+}
+
+.hero-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 1rem;
+  color: var(--text-body);
+  max-width: 540px;
+}
+
+.hero-paragraphs p {
+  margin: 0;
+}
+
+.hero-cta-row {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.btn-sage-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--sage-700);
+  color: #FCFBF8;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 14px 28px -12px rgba(59, 90, 75, 0.42);
+  transition: background 0.22s ease, transform 0.2s ease;
+}
+
+.btn-sage-primary:hover {
+  background: var(--sage-800);
+  transform: translateY(-2px);
+}
+
+.btn-linen-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.92rem 1.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--sage-800);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid rgba(59, 90, 75, 0.22);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-linen-secondary:hover {
+  background: var(--bg-sage-mist);
+  transform: translateY(-2px);
+}
+
+.hero-trust-whisper {
+  margin-top: 1.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.dot-sep {
+  opacity: 0.5;
+}
+
+/* Organic Arch Portrait & Layered Tea Sanctuary Photo */
+.hero-visual {
+  position: relative;
+  padding-inline: 1.5rem 0.5rem;
+  padding-bottom: 1.75rem;
+}
+
+.arch-portrait-wrap {
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  aspect-ratio: 3 / 4.1;
+  border-radius: 210px 210px 30px 30px;
+  overflow: hidden;
+  background: var(--bg-linen);
+  border: 7px solid var(--bg-surface);
+  box-shadow: var(--shadow-float);
+}
+
+.arch-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+.sanctuary-inset-photo {
+  position: absolute;
+  left: 0;
+  bottom: 2.2rem;
+  width: 155px;
+  height: 116px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 5px solid var(--bg-surface);
+  box-shadow: var(--shadow-float);
+}
+
+.sanctuary-inset-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.counsellor-whisper-card {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: rgba(252, 251, 248, 0.94);
+  backdrop-filter: blur(12px);
+  padding: 0.85rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.whisper-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--clay-700);
+}
+
+.whisper-name {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.whisper-role {
+  font-size: 0.75rem;
+  color: var(--text-body);
+}
+
+/* ==========================================================================
+   SECTION 2: Nature Pause Banner & Gentle Areas of Support
+   ========================================================================== */
+.nature-pause-section {
+  padding-block: 1.5rem 4.5rem;
+}
+
+.nature-banner {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  min-height: 320px;
+  margin-bottom: 4.2rem;
+  background: var(--bg-sage-soft);
+  box-shadow: var(--shadow-whisper);
+  display: flex;
+  align-items: center;
+  padding: 2.4rem;
+}
+
+.nature-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.nature-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(25, 40, 33, 0.52) 0%, rgba(25, 40, 33, 0.14) 100%);
+}
+
+.nature-quote-card {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  background: rgba(252, 251, 248, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: var(--radius-xl);
+  padding: 2rem 2.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.nature-blockquote {
+  margin: 0.2rem 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 2.1vw, 1.65rem);
+  font-style: italic;
+  line-height: 1.38;
+  color: var(--sage-900);
+}
+
+.nature-quote-author {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sage-700);
+}
+
+/* 4-Column Airy Care Cards */
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.care-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 1.55rem;
+  box-shadow: var(--shadow-whisper);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.care-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sage-300);
+}
+
+.care-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--bg-sage-mist);
+  color: var(--sage-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.care-card h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.care-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: var(--text-body);
+}
+
+/* ==========================================================================
+   SECTION 3: Quiet Self-Reflection Sanctuary (PHQ-9 & DASS-21)
+   ========================================================================== */
+.reflection-section {
+  padding-block: 1rem 4.5rem;
+}
+
+.reflection-card {
+  background: var(--bg-linen);
+  border-radius: var(--radius-2xl);
+  padding: 1.5rem;
+  border: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  gap: 2.4rem;
+  align-items: center;
+}
+
+.reflection-photo-col {
+  height: 100%;
+  min-height: 320px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.reflection-photo-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reflection-copy-col {
+  padding: 1rem 1.25rem 1rem 0;
+}
+
+.reflection-desc {
+  margin: 0 0 1.5rem;
+  font-size: 0.94rem;
+  color: var(--text-body);
+}
+
+.reflection-tools-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.reflection-tool-box {
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.reflection-tool-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage-400);
+  box-shadow: var(--shadow-whisper);
+}
+
+.tool-tag {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--clay-700);
+}
+
+.tool-name {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.tool-sub {
+  font-size: 0.81rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.tool-cta {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sage-700);
+}
+
+/* ==========================================================================
+   SECTION 4: About Welarathna Tharushi & Academic Milestones
+   ========================================================================== */
+.about-section {
+  padding-block: 1.5rem 4.8rem;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-role-headline {
+  margin: 0 0 0.9rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--sage-700);
+}
+
+.about-prose {
+  margin: 0 0 1.4rem;
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+.quals-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.quals-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--text-ink);
+}
+
+.qual-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage-600);
+  flex-shrink: 0;
+  transform: translateY(-1px);
+}
+
+.connect-quiet-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.quiet-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-input);
+  color: var(--sage-900);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.quiet-social-pill:hover {
+  background: var(--bg-sage-mist);
+  border-color: var(--sage-300);
+}
+
+.quiet-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.fb-dot {
+  background: #3B66A8;
+}
+
+.wa-dot {
+  background: var(--sage-700);
+}
+
+/* Gallery Mosaic */
+.about-gallery-col {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.95rem;
+}
+
+.gallery-frame {
+  position: relative;
+  padding: 0;
+  border: 4px solid var(--bg-surface);
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--bg-linen);
+  box-shadow: var(--shadow-whisper);
+  min-height: 175px;
+}
+
+.frame-tall {
+  grid-row: 1 / span 2;
+  min-height: 365px;
+}
+
+.gallery-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease;
+}
+
+.gallery-frame:hover img {
+  transform: scale(1.04);
+}
+
+.frame-label {
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(31, 48, 40, 0.78);
+  backdrop-filter: blur(8px);
+  color: #FCFBF8;
+  font-size: 0.71rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* ==========================================================================
+   SECTION 5: Calm, Guided Session Booking Sanctuary
+   ========================================================================== */
+.booking-sanctuary {
+  padding-block: 4.2rem;
+  background: linear-gradient(180deg, rgba(232, 239, 233, 0.45) 0%, rgba(246, 244, 238, 0) 100%);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.booking-two-col {
+  display: grid;
+  grid-template-columns: minmax(330px, 0.92fr) minmax(0, 1.08fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.scheduler-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.calm-panel {
+  background: var(--bg-surface);
+  border-radius: var(--radius-2xl);
+  padding: 2.1rem;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-whisper);
+}
+
+.step-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.step-number {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sage-mist);
+  color: var(--sage-800);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.step-caption {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Soothing Special Note Banner (No stressful warning colors) */
+.special-note-banner {
+  background: var(--bg-linen);
+  border: 1px solid rgba(118, 99, 82, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 1.3rem;
+}
+
+.special-note-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.special-note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage-700);
+}
+
+.special-note-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--clay-700);
+}
+
+.special-note-text {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: var(--text-ink);
+}
+
+.special-note-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sage-800);
+  text-decoration: none;
+  background: var(--bg-surface);
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(59, 90, 75, 0.2);
+}
+
+.special-note-wa:hover {
+  background: var(--bg-sage-mist);
+}
+
+.panel-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.month-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clay-700);
+}
+
+.date-scroll-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.scroll-arrow-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-input);
+  background: var(--bg-canvas);
+  color: var(--sage-900);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-arrow-btn:hover {
+  background: var(--bg-sage-mist);
+}
+
+/* Calm Date Cards */
+.date-strip {
+  display: flex;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scrollbar-width: none;
+}
+
+.date-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.date-card {
+  flex: 0 0 84px;
+  border-radius: 16px;
+  padding: 0.75rem 0.45rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-input);
+  color: var(--text-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: all 0.18s ease;
+}
+
+.date-card:hover {
+  border-color: var(--sage-400);
+  background: var(--bg-sage-mist);
+}
+
+.date-card.is-selected {
+  background: var(--sage-700);
+  border-color: var(--sage-800);
+  color: #FCFBF8;
+  box-shadow: 0 10px 22px -10px rgba(59, 90, 75, 0.5);
+}
+
+.date-dow {
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.date-day {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.date-status {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.date-progress-track {
+  height: 3px;
+  background: var(--bg-linen);
+  border-radius: var(--radius-pill);
+  margin: 0.4rem 0 1.15rem;
+  overflow: hidden;
+}
+
+.date-progress-thumb {
+  width: 45%;
+  height: 100%;
+  background: var(--sage-400);
+  border-radius: var(--radius-pill);
+  transition: transform 0.15s ease;
+}
+
+/* Stress-Free Time Pills (No jarring red boxes!) */
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.58rem;
+  margin-bottom: 1.15rem;
+}
+
+.time-slot {
+  min-height: 56px;
+  border-radius: 14px;
+  padding: 0.48rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  cursor: pointer;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-input);
+  color: var(--sage-900);
+  transition: all 0.18s ease;
+}
+
+.time-slot:hover:not(:disabled) {
+  background: var(--bg-sage-mist);
+  border-color: var(--sage-400);
+}
+
+.time-slot.is-selected {
+  background: var(--sage-800);
+  border-color: var(--sage-900);
+  color: #FCFBF8;
+}
+
+.time-slot.is-unavailable,
+.time-slot.is-held {
+  background: #F3F0E9;
+  border: 1px dashed #DFDAD0;
+  color: #A0A8A3;
+  cursor: not-allowed;
+}
+
+.slot-clock {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.slot-tag {
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.btn-picker-continue {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.92rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #FCFBF8;
+  background: var(--sage-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-picker-continue:hover:not(:disabled) {
+  background: var(--sage-800);
+}
+
+.btn-picker-continue:disabled {
+  background: var(--sage-disabled);
+  cursor: not-allowed;
+}
+
+.picker-meta-row {
+  margin-top: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+  color: var(--text-body);
+}
+
+.meta-bullet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.meta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage-600);
+}
+
+.meta-fee {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sage-800);
+  background: var(--bg-sage-mist);
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--radius-pill);
+}
+
+/* Soothing Twilight Card (Late-Night Sessions After 10:00 PM) */
+.twilight-card {
+  background: var(--bg-twilight);
+  color: #F2F5F2;
+  border-radius: var(--radius-2xl);
+  padding: 1.75rem 1.9rem;
+  box-shadow: var(--shadow-whisper);
+}
+
+.twilight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.twilight-eyebrow {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #B7CBBF;
+}
+
+.twilight-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--warm-amber);
+}
+
+.twilight-heading {
+  margin: 0.55rem 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+  color: #FCFBF8;
+}
+
+.twilight-fee {
+  margin: 0 0 0.3rem;
+  font-size: 0.87rem;
+  color: var(--warm-amber);
+}
+
+.twilight-desc {
+  margin: 0 0 1rem;
+  font-size: 0.84rem;
+  color: #CBD8D0;
+}
+
+.twilight-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.twilight-input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FCFBF8;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.twilight-input::placeholder {
+  color: rgba(242, 245, 242, 0.58);
+}
+
+.twilight-input:focus {
+  outline: none;
+  border-color: var(--sage-300);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.btn-twilight-wa {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.8rem 1.1rem;
+  background: #DCE7DF;
+  color: var(--sage-900);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+
+.btn-twilight-wa:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Step 2: Details & Receipt Form */
+.selected-session-box {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.35rem;
+}
+
+.selected-session-box.has-selection {
+  background: var(--bg-sage-mist);
+  border-color: var(--sage-400);
+}
+
+.selected-eyebrow {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--clay-700);
+  margin-bottom: 0.2rem;
+}
+
+.selected-none-title {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.choose-time-link {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--sage-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.selected-active-date {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.selected-active-meta {
+  margin: 0 0 0.35rem;
+  font-size: 0.83rem;
+  color: var(--sage-800);
+  font-weight: 500;
+}
+
+.form-two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 1.05rem;
+}
+
+.fieldset-reset {
+  border: none;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sage-900);
+  margin-bottom: 0.38rem;
+}
+
+.label-inline-opt {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.77rem;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  border: 1px solid var(--border-input);
+  background: var(--bg-canvas);
+  border-radius: 13px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.9rem;
+  color: var(--text-ink);
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--sage-400);
+  box-shadow: 0 0 0 3px rgba(136, 168, 150, 0.2);
+}
+
+/* Connection Method Cards */
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.method-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.78rem 0.85rem;
+  border-radius: 13px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-input);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.method-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.method-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.method-radio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sage-700);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.method-card input:checked + .method-radio {
+  border-color: var(--sage-700);
+}
+
+.method-card input:checked + .method-radio::after {
+  transform: scale(1);
+}
+
+.method-card:has(input:checked) {
+  background: var(--bg-sage-mist);
+  border-color: var(--sage-400);
+}
+
+.method-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.method-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.method-sub {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+}
+
+/* Calm Bank Transfer Box */
+.bank-box {
+  background: var(--bg-sage-mist);
+  border: 1px solid rgba(136, 168, 150, 0.38);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.bank-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.bank-fee-badge {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--sage-900);
+  background: var(--bg-surface);
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--radius-pill);
+}
+
+.bank-helper {
+  margin: 0.35rem 0 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-body);
+}
+
+.bank-accounts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.bank-account-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 13px;
+  padding: 0.82rem 0.92rem;
+}
+
+.bank-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.bank-title {
+  font-size: 0.9rem;
+  color: var(--sage-900);
+}
+
+.bank-branch-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--sage-700);
+  background: var(--bg-sage-mist);
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-pill);
+}
+
+.bank-line {
+  margin: 0.15rem 0;
+  font-size: 0.79rem;
+  color: var(--text-body);
+}
+
+.bank-acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.mono-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--sage-900);
+}
+
+.btn-copy-acc {
+  border: 1px solid var(--border-input);
+  background: var(--bg-canvas);
+  color: var(--sage-800);
+  border-radius: 8px;
+  padding: 0.18rem 0.52rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-copy-acc:hover {
+  background: var(--sage-700);
+  color: #FFFFFF;
+}
+
+/* File Upload */
+.file-upload-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 13px;
+  border: 1px solid var(--border-input);
+  background: var(--bg-canvas);
+}
+
+.sr-only-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.btn-choose-file {
+  background: var(--sage-800);
+  color: #FCFBF8;
+  padding: 0.52rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.file-chosen-name {
+  font-size: 0.82rem;
+  color: var(--text-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.btn-clear-file {
+  border: none;
+  background: var(--bg-linen);
+  color: var(--sage-900);
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.receipt-preview-wrap {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--bg-linen);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.79rem;
+  color: var(--sage-800);
+}
+
+.receipt-preview-wrap img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.83rem;
+  color: var(--text-body);
+  cursor: pointer;
+  margin-bottom: 1.05rem;
+}
+
+.checkbox-row input {
+  margin-top: 0.24rem;
+  accent-color: var(--sage-700);
+}
+
+.form-error-banner {
+  background: #F4EAE6;
+  border: 1px solid #DFC5BC;
+  color: #7D4438;
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 0.95rem;
+}
+
+.btn-submit-booking {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.98rem 1.25rem;
+  background: var(--sage-700);
+  color: #FCFBF8;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.18s ease;
+}
+
+.btn-submit-booking:hover:not(:disabled) {
+  background: var(--sage-800);
+  transform: translateY(-1px);
+}
+
+.btn-submit-booking:disabled {
+  background: var(--sage-disabled);
+  cursor: not-allowed;
+}
+
+.submit-caption {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SECTION 6: Gentle FAQ & Serene Footer
+   ========================================================================== */
+.faq-section {
+  padding-block: 4.2rem 4.8rem;
+}
+
+.faq-container {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.82fr) minmax(0, 1.18fr);
+  gap: 2.8rem;
+  align-items: start;
+}
+
+.faq-sub {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-body);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.05rem 1.25rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-item[open] {
+  background: var(--bg-sage-mist);
+  border-color: var(--sage-300);
+}
+
+.faq-question {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--sage-900);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: '+';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(59, 90, 75, 0.1);
+  color: var(--sage-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.faq-item[open] .faq-question::after {
+  content: '−';
+  background: var(--sage-700);
+  color: #FCFBF8;
+}
+
+.faq-answer {
+  margin: 0.65rem 0 0;
+  font-size: 0.87rem;
+  color: var(--text-body);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--bg-linen);
+  border-top: 1px solid var(--border-hairline);
+  padding-block: 2.6rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand-col {
+  max-width: 540px;
+}
+
+.footer-tagline {
+  margin: 0.3rem 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text-body);
+}
+
+.footer-crisis {
+  margin: 0;
+  font-size: 0.77rem;
+  color: var(--text-body);
+  background: rgba(252, 251, 248, 0.75);
+  padding: 0.7rem 0.95rem;
+  border-radius: 13px;
+  border: 1px solid var(--border-hairline);
+}
+
+.footer-actions-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.footer-links a,
+.footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sage-900);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-links a:hover,
+.footer-link-btn:hover {
+  color: var(--sage-600);
+}
+
+.footer-admin-trigger {
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(59, 90, 75, 0.1);
+  font-size: 0.76rem;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Modals, Lightbox & Floating WhatsApp Pill
+   ========================================================================== */
+.modal-backdrop[hidden],
+.toast-notice[hidden] {
+  display: none !important;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(24, 36, 30, 0.52);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem;
+}
+
+.modal-dialog {
+  width: min(620px, 100%);
+  max-height: 90vh;
+  background: var(--bg-surface);
+  border-radius: 26px;
+  box-shadow: 0 28px 70px -18px rgba(18, 30, 24, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-lg {
+  width: min(750px, 100%);
+}
+
+.modal-header {
+  padding: 1.4rem 1.75rem 1.1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--bg-canvas);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-input);
+  background: var(--bg-surface);
+  color: var(--sage-900);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 1.45rem 1.75rem 1.75rem;
+  overflow-y: auto;
+}
+
+.modal-lead {
+  margin: 0 0 1.15rem;
+  font-size: 0.91rem;
+  color: var(--text-body);
+}
+
+.form-divider {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  margin: 1.5rem 0;
+}
+
+/* PHQ-9 & DASS-21 Calm Cards */
+.assessment-intro {
+  background: var(--bg-canvas);
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  margin-bottom: 1.15rem;
+  border: 1px solid var(--border-hairline);
+}
+
+.assessment-intro p {
+  margin: 0 0 0.7rem;
+  font-size: 0.87rem;
+  color: var(--text-body);
+}
+
+.assessment-progress-bar {
+  height: 6px;
+  background: var(--bg-stone);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.assessment-progress-fill {
+  height: 100%;
+  background: var(--sage-600);
+  transition: width 0.22s ease;
+}
+
+.assessment-progress-text {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.questions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.q-card {
+  border: 1px solid var(--border-input);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  background: #FFFFFF;
+}
+
+.q-text {
+  margin: 0 0 0.68rem;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.q-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.q-opt-btn {
+  border: 1px solid var(--border-input);
+  background: var(--bg-canvas);
+  color: var(--text-body);
+  border-radius: 10px;
+  padding: 0.5rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.q-opt-btn:hover {
+  border-color: var(--sage-400);
+}
+
+.q-opt-btn.is-active,
+.q-opt-btn.is-active-teal {
+  background: var(--sage-700);
+  border-color: var(--sage-800);
+  color: #FCFBF8;
+}
+
+.assessment-result-box {
+  margin-top: 1.2rem;
+  padding: 1.25rem;
+  border-radius: 18px;
+  background: var(--bg-sage-mist);
+  border: 1px solid var(--sage-300);
+}
+
+.result-score-headline {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--sage-900);
+}
+
+.result-disclaimer {
+  margin: 0.75rem 0 0;
+  font-size: 0.77rem;
+  color: var(--text-body);
+}
+
+.dass-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.dass-subcard {
+  background: var(--bg-surface);
+  border-radius: 13px;
+  padding: 0.85rem;
+  border: 1px solid var(--border-hairline);
+}
+
+.dass-subcard h4 {
+  margin: 0 0 0.15rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dass-subcard strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--sage-900);
+}
+
+.dass-subcard span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sage-700);
+}
+
+/* Workshops & Admin */
+.workshop-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.workshop-item {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 15px;
+  padding: 0.95rem 1.1rem;
+}
+
+.workshop-item h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.94rem;
+  color: var(--sage-900);
+}
+
+.workshop-item p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-body);
+}
+
+.modal-footer-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-input);
+  background: var(--bg-surface);
+  color: var(--sage-900);
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary-sage {
+  border: none;
+  background: var(--sage-700);
+  color: #FCFBF8;
+  padding: 0.74rem 1.35rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary-sage:hover {
+  background: var(--sage-800);
+}
+
+.booking-confirm-card {
+  background: var(--bg-sage-mist);
+  border: 1px solid var(--sage-300);
+  border-radius: 16px;
+  padding: 1.1rem 1.25rem;
+  font-size: 0.87rem;
+  margin-bottom: 1rem;
+}
+
+.confirm-next-note {
+  font-size: 0.85rem;
+  color: var(--text-body);
+  margin: 0;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.admin-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.83rem;
+}
+
+.admin-booking-row {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 13px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Lightbox */
+.lightbox-dialog {
+  position: relative;
+  max-width: min(860px, 94vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-img {
+  max-height: 78vh;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.lightbox-caption {
+  margin-top: 0.75rem;
+  color: #FCFBF8;
+  font-size: 0.87rem;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-surface);
+  color: var(--sage-900);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+/* Subtle Floating WhatsApp Pill */
+.floating-wa-btn {
+  position: fixed;
+  bottom: 1.35rem;
+  left: 1.35rem;
+  z-index: 420;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: var(--sage-800);
+  color: #FCFBF8;
+  text-decoration: none;
+  font-size: 0.81rem;
+  font-weight: 600;
+  box-shadow: 0 14px 30px -10px rgba(31, 48, 40, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.floating-wa-btn svg {
+  color: #9BD8B5;
+}
+
+.floating-wa-btn:hover {
+  transform: translateY(-2px);
+  background: var(--sage-900);
+}
+
+.toast-notice {
+  position: fixed;
+  bottom: 1.35rem;
+  right: 1.35rem;
+  z-index: 700;
+  background: var(--sage-900);
+  color: #FCFBF8;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.83rem;
+  font-weight: 600;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+/* ==========================================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-layout,
+  .reflection-card,
+  .about-layout,
+  .booking-two-col,
+  .faq-container {
+    grid-template-columns: 1fr;
+  }
+
+  .care-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-visual {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .reflection-copy-col {
+    padding: 0.5rem 0.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    width: calc(100% - 1.6rem);
+  }
+
+  .nav-hide-mobile {
+    display: none;
+  }
+
+  .main-nav {
+    gap: 0.85rem;
+  }
+
+  .brand-name {
+    font-size: 1.24rem;
+  }
+
+  .hero-sanctuary {
+    padding-block: 1.8rem 3rem;
+  }
+
+  .care-grid,
+  .reflection-tools-row,
+  .form-two-up,
+  .method-grid,
+  .bank-accounts-grid,
+  .admin-grid,
+  .dass-bars {
+    grid-template-columns: 1fr;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .q-options {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nature-banner {
+    padding: 1.35rem;
+  }
+
+  .nature-quote-card,
+  .calm-panel,
+  .twilight-card {
+    padding: 1.45rem;
+  }
+
+  .sanctuary-inset-photo {
+    width: 118px;
+    height: 90px;
+  }
+
+  .floating-wa-btn span {
+    display: none;
+  }
+
+  .floating-wa-btn {
+    padding: 0.76rem;
+    bottom: 1rem;
+    left: 1rem;
+  }
+
+  .footer-actions-col {
+    align-items: flex-start;
+  }
+}
