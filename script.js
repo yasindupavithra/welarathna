@@ -870,7 +870,9 @@
     // Continue button scroll to checkout
     document.getElementById('btnContinueBooking')?.addEventListener('click', () => {
       document.getElementById('booking-checkout')?.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => document.getElementById('clientName')?.focus(), 450);
+      if (window.innerWidth > 768) {
+        setTimeout(() => document.getElementById('clientName')?.focus({ preventScroll: true }), 450);
+      }
     });
 
     // Date horizontal scroller controls
