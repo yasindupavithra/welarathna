@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Welarathna Tharushi Counselling — Interactive Application Logic
+   Tharushi Welarathna Counselling — Interactive Application Logic
    ========================================================================== */
 
 (function () {
@@ -9,7 +9,7 @@
   // 1. Practice Configuration (Editable here OR via Footer -> Practice Settings)
   // -------------------------------------------------------------------------
   const DEFAULT_CONFIG = {
-    counsellorName: 'Welarathna Tharushi',
+    counsellorName: 'Tharushi Welarathna',
     whatsappNumber: '+94 77 336 9241', // Official Practice WhatsApp
     standardFee: 3000,
     lateNightFee: 5000,
@@ -25,7 +25,7 @@
   };
 
   const STORAGE_KEYS = {
-    config: 'wt_counselling_config_v2',
+    config: 'tw_counselling_config_v3',
     bookings: 'hw_counselling_bookings_v1'
   };
 
@@ -487,7 +487,7 @@
         return;
       }
 
-      const refId = 'WT-' + Math.floor(100000 + Math.random() * 900000);
+      const refId = 'TW-' + Math.floor(100000 + Math.random() * 900000);
       const record = {
         refId,
         createdAt: new Date().toISOString(),

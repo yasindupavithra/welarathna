@@ -2,7 +2,7 @@
   "name": "welarathna-tharushi-counselling",
   "version": "1.0.0",
   "private": true,
-  "description": "Welarathna Tharushi — Minimalist Therapeutic Sanctuary Counselling Website",
+  "description": "Tharushi Welarathna — Minimalist Therapeutic Sanctuary Counselling Website",
   "scripts": {
     "dev": "node server.js --open",
     "start": "node server.js"

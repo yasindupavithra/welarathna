@@ -64,7 +64,7 @@ function startOnPort(port) {
 
   server.listen(port, () => {
     const url = `http://localhost:${port}`;
-    console.log('\n  Welarathna Tharushi Counselling — Dev Server Running');
+    console.log('\n  Tharushi Welarathna Counselling — Dev Server Running');
     console.log(`  Local:   ${url}\n`);
 
     if (AUTO_OPEN) {
