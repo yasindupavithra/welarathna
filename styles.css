@@ -251,6 +251,14 @@ textarea {
   transform: translateY(-1px);
 }
 
+.cta-short,
+.mobile-menu-btn,
+.mobile-nav-drawer,
+.hero-mobile-portrait,
+.frame-mobile-fourth {
+  display: none;
+}
+
 /* ==========================================================================
    SECTION 1: Calm Sanctuary Hero
    ========================================================================== */
@@ -2251,7 +2259,7 @@ textarea {
 }
 
 /* ==========================================================================
-   Responsive Design (Tablet & Mobile)
+   Responsive Design (Tablet & Smartphone Native-Balance Layout)
    ========================================================================== */
 @media (max-width: 1024px) {
   .hero-layout,
@@ -2267,7 +2275,7 @@ textarea {
   }
 
   .hero-visual {
-    max-width: 440px;
+    max-width: 420px;
     margin-inline: auto;
   }
 
@@ -2276,29 +2284,484 @@ textarea {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 74px;
+  }
+
   .container {
-    width: calc(100% - 1.6rem);
+    width: calc(100% - 2rem);
   }
 
-  .nav-hide-mobile {
-    display: none;
+  /* 1. Crisp Single-Row Mobile Header + Smooth Drawer */
+  .header-inner {
+    min-height: 64px;
+    gap: 0.5rem;
   }
 
-  .main-nav {
-    gap: 0.85rem;
+  .brand {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .brand-leaf {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .brand-leaf svg {
+    width: 17px;
+    height: 17px;
   }
 
   .brand-name {
-    font-size: 1.24rem;
+    font-size: 1.18rem;
+    white-space: nowrap;
   }
 
+  .brand-sub {
+    font-size: 0.48rem;
+    letter-spacing: 0.13em;
+    white-space: nowrap;
+  }
+
+  .nav-hide-mobile,
+  .cta-full {
+    display: none !important;
+  }
+
+  .cta-short {
+    display: inline;
+  }
+
+  .main-nav {
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .btn-nav-cta {
+    padding: 0.48rem 0.95rem;
+    font-size: 0.79rem;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-input);
+    background: var(--bg-surface);
+    color: var(--sage-900);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .menu-bar {
+    width: 15px;
+    height: 1.8px;
+    background: var(--sage-900);
+    border-radius: 2px;
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-menu-btn[aria-expanded="true"] .menu-bar:first-child {
+    transform: translateY(3.4px) rotate(45deg);
+  }
+
+  .mobile-menu-btn[aria-expanded="true"] .menu-bar:last-child {
+    transform: translateY(-3.4px) rotate(-45deg);
+  }
+
+  .mobile-nav-drawer:not([hidden]) {
+    display: block;
+    background: rgba(252, 251, 248, 0.98);
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-input);
+    padding-block: 1.1rem 1.35rem;
+    box-shadow: 0 18px 36px -16px rgba(31, 48, 40, 0.16);
+  }
+
+  .mobile-nav-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mobile-nav-link {
+    text-decoration: none;
+    color: var(--sage-900);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.58rem 0.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .mobile-nav-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    margin-top: 0.55rem;
+  }
+
+  .mobile-tool-chip {
+    background: var(--bg-sage-mist);
+    border: 1px solid var(--sage-300);
+    color: var(--sage-900);
+    border-radius: 12px;
+    padding: 0.62rem 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-nav-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.55rem;
+  }
+
+  .mobile-drawer-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 0.78rem 1rem;
+    font-size: 0.86rem;
+  }
+
+  /* 2. Perfectly Centered, Balanced Smartphone Hero */
   .hero-sanctuary {
-    padding-block: 1.8rem 3rem;
+    padding-block: 1.5rem 2.75rem;
   }
 
-  .care-grid,
-  .reflection-tools-row,
+  .hero-layout {
+    gap: 0;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .breath-pill {
+    margin-bottom: 0.95rem;
+    padding: 0.36rem 0.88rem 0.36rem 0.58rem;
+    max-width: 100%;
+  }
+
+  .breath-text {
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+
+  .hero-content .eyebrow {
+    font-size: 0.66rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.05rem, 8.2vw, 2.48rem);
+    line-height: 1.13;
+    margin: 0 0 1.25rem;
+    max-width: 15ch;
+  }
+
+  .hero-mobile-portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1.35rem;
+  }
+
+  .mobile-arch-frame {
+    width: min(232px, 66vw);
+    aspect-ratio: 3 / 3.65;
+    border-radius: 130px 130px 24px 24px;
+    overflow: hidden;
+    border: 5px solid var(--bg-surface);
+    background: var(--bg-linen);
+    box-shadow: var(--shadow-float);
+  }
+
+  .mobile-arch-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+  }
+
+  .mobile-portrait-badge {
+    margin-top: -1.1rem;
+    position: relative;
+    z-index: 2;
+    background: rgba(252, 251, 248, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-pill);
+    padding: 0.45rem 1.1rem;
+    box-shadow: 0 10px 24px -10px rgba(31, 48, 40, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.25;
+  }
+
+  .mobile-portrait-badge strong {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    color: var(--sage-900);
+  }
+
+  .mobile-portrait-badge span {
+    font-size: 0.68rem;
+    color: var(--sage-700);
+    font-weight: 500;
+  }
+
+  .hero-paragraphs {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    gap: 0.65rem;
+    max-width: 36ch;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1.4rem;
+  }
+
+  .hero-cta-row .btn-sage-primary,
+  .hero-cta-row .btn-linen-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 0.88rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-trust-whisper {
+    margin-top: 1.15rem;
+    justify-content: center;
+    font-size: 0.73rem;
+    gap: 0.42rem;
+  }
+
+  /* 3. Unobstructed Misty Nature Photo + Magazine Overlap Quote Card */
+  .nature-pause-section {
+    padding-block: 0.5rem 3rem;
+  }
+
+  .nature-banner {
+    flex-direction: column;
+    padding: 0;
+    min-height: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    margin-bottom: 2.6rem;
+  }
+
+  .nature-banner::after {
+    display: none;
+  }
+
+  .nature-banner-img {
+    position: relative;
+    width: 100%;
+    height: 195px;
+    border-radius: 22px;
+    box-shadow: var(--shadow-whisper);
+  }
+
+  .nature-quote-card {
+    margin: -1.65rem 0.65rem 0;
+    padding: 1.35rem 1.3rem;
+    border-radius: 20px;
+    background: rgba(252, 251, 248, 0.97);
+    box-shadow: var(--shadow-float);
+    border: 1px solid var(--border-hairline);
+    text-align: center;
+  }
+
+  .nature-blockquote {
+    font-size: 1.22rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-heading-center {
+    margin-bottom: 1.65rem;
+  }
+
+  .serif-heading {
+    font-size: 1.92rem;
+  }
+
+  .section-subtext {
+    font-size: 0.9rem;
+  }
+
+  /* 4. Compact, Balanced Care Cards & Self-Reflection */
+  .care-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .care-card {
+    padding: 1.3rem 1.35rem;
+    border-radius: 20px;
+  }
+
+  .care-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+  }
+
+  .care-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .reflection-section {
+    padding-block: 0.5rem 3.2rem;
+  }
+
+  .reflection-card {
+    padding: 1rem;
+    gap: 1.15rem;
+    border-radius: 24px;
+  }
+
+  .reflection-photo-col {
+    min-height: 0;
+    height: 180px;
+    border-radius: 18px;
+  }
+
+  .reflection-copy-col {
+    padding: 0.1rem 0.25rem 0.35rem;
+  }
+
+  .reflection-tools-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .reflection-tool-box {
+    padding: 1.1rem 1.15rem;
+  }
+
+  /* 5. Symmetrical About Section & 2x2 Editorial Photo Grid */
+  .about-section {
+    padding-block: 0.5rem 3.4rem;
+  }
+
+  .about-layout {
+    gap: 1.85rem;
+  }
+
+  .connect-quiet-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .quiet-social-pill {
+    justify-content: center;
+    padding: 0.62rem 0.55rem;
+    font-size: 0.77rem;
+    text-align: center;
+  }
+
+  .connect-quiet-row > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .about-gallery-col {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 0.65rem;
+  }
+
+  .frame-mobile-fourth {
+    display: block;
+  }
+
+  .gallery-frame,
+  .frame-tall {
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 4.5;
+    border-radius: 18px;
+    border-width: 3px;
+  }
+
+  .frame-label {
+    left: 0.45rem;
+    right: 0.45rem;
+    bottom: 0.45rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.66rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 6. Stress-Free Mobile Booking Panels (No Auto-Zoom, Thumb-Friendly) */
+  .booking-sanctuary {
+    padding-block: 2.8rem 3.2rem;
+  }
+
+  .booking-two-col {
+    gap: 1.25rem;
+  }
+
+  .calm-panel,
+  .twilight-card {
+    padding: 1.35rem 1.25rem;
+    border-radius: 24px;
+  }
+
+  .panel-heading {
+    font-size: 1.62rem;
+  }
+
+  .date-strip {
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .date-card {
+    flex: 0 0 78px;
+    scroll-snap-align: start;
+    padding: 0.68rem 0.35rem;
+  }
+
+  .time-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .picker-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
   .form-two-up,
   .method-grid,
   .bank-accounts-grid,
@@ -2307,40 +2770,135 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .time-grid {
-    grid-template-columns: repeat(2, 1fr);
+  /* Prevent iOS & Android input focus zoom */
+  .form-input,
+  .form-textarea,
+  .twilight-input {
+    font-size: 16px;
+  }
+
+  .btn-copy-acc {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.74rem;
+  }
+
+  /* 7. FAQ, Footer & Native Bottom-Sheet Modals */
+  .faq-section {
+    padding-block: 2.8rem 3.4rem;
+  }
+
+  .faq-container {
+    gap: 1.5rem;
+  }
+
+  .faq-item {
+    padding: 0.95rem 1.05rem;
+  }
+
+  .faq-question {
+    font-size: 0.89rem;
+  }
+
+  .site-footer {
+    padding-block: 2rem 5.2rem;
+  }
+
+  .footer-actions-col {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .footer-links {
+    gap: 0.85rem 1.05rem;
+  }
+
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-dialog,
+  .modal-lg {
+    width: 100%;
+    max-height: 91dvh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .modal-header {
+    padding: 1.15rem 1.25rem 0.95rem;
+  }
+
+  .modal-title {
+    font-size: 1.42rem;
+  }
+
+  .modal-body {
+    padding: 1.15rem 1.25rem 1.5rem;
   }
 
   .q-options {
     grid-template-columns: 1fr 1fr;
   }
 
-  .nature-banner {
-    padding: 1.35rem;
+  .modal-footer-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
   }
 
-  .nature-quote-card,
-  .calm-panel,
-  .twilight-card {
-    padding: 1.45rem;
+  .modal-footer-actions > * {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
   }
 
-  .sanctuary-inset-photo {
-    width: 118px;
-    height: 90px;
-  }
-
+  /* Right-Thumb WhatsApp FAB (Never covers left text) */
   .floating-wa-btn span {
     display: none;
   }
 
   .floating-wa-btn {
-    padding: 0.76rem;
+    left: auto;
+    right: 1rem;
     bottom: 1rem;
-    left: 1rem;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
   }
 
-  .footer-actions-col {
-    align-items: flex-start;
+  .toast-notice {
+    left: 1rem;
+    right: 1rem;
+    bottom: 4.75rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 365px) {
+  .container {
+    width: calc(100% - 1.35rem);
+  }
+
+  .brand-name {
+    font-size: 1.06rem;
+  }
+
+  .brand-sub {
+    font-size: 0.44rem;
+    letter-spacing: 0.1em;
+  }
+
+  .btn-nav-cta {
+    padding: 0.44rem 0.78rem;
+    font-size: 0.74rem;
+  }
+
+  .breath-text {
+    font-size: 0.68rem;
+  }
+
+  .hero-title {
+    font-size: 1.88rem;
   }
 }

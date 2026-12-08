@@ -1052,6 +1052,31 @@
   // -------------------------------------------------------------------------
   // 7. Boot Application
   // -------------------------------------------------------------------------
+  function setupMobileMenu() {
+    const btn = document.getElementById('mobileMenuBtn');
+    const drawer = document.getElementById('mobileNavDrawer');
+    if (!btn || !drawer) return;
+
+    function closeDrawer() {
+      drawer.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', () => {
+      const isOpen = !drawer.hidden;
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        drawer.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    drawer.querySelectorAll('a, [data-open-modal]').forEach((el) => {
+      el.addEventListener('click', closeDrawer);
+    });
+  }
+
   function setupBreathingGuide() {
     const el = document.getElementById('breathGuideText');
     if (!el) return;
@@ -1059,8 +1084,8 @@
     setInterval(() => {
       inhale = !inhale;
       el.textContent = inhale
-        ? 'Breathe in gently \u2014 you are in a safe space'
-        : 'And exhale slowly \u2014 move at your own pace';
+        ? 'Breathe in gently \u00b7 Safe space'
+        : 'Exhale slowly \u00b7 At your own pace';
     }, 4000);
   }
 
@@ -1076,6 +1101,7 @@
     renderPhq9();
     renderDass21();
     setupInteractions();
+    setupMobileMenu();
     setupBreathingGuide();
   }
 

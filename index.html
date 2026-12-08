@@ -35,11 +35,35 @@
 
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="#care-areas" class="nav-link nav-hide-mobile">Areas of Care</a>
-        <a href="#self-reflection" class="nav-link">Self-Check</a>
+        <a href="#self-reflection" class="nav-link nav-hide-mobile">Self-Check</a>
         <a href="#about" class="nav-link nav-hide-mobile">About</a>
         <a href="#faq" class="nav-link nav-hide-mobile">FAQ</a>
-        <a href="#choose-session" class="btn-nav-cta">Book a Session</a>
+        <a href="#choose-session" class="btn-nav-cta">
+          <span class="cta-full">Book a Session</span>
+          <span class="cta-short">Book</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Open navigation menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
       </nav>
+    </div>
+
+    <!-- Smooth Mobile Navigation Sheet -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#care-areas" class="mobile-nav-link">Areas of Care</a>
+        <a href="#about" class="mobile-nav-link">Meet Welarathna Tharushi</a>
+        <a href="#faq" class="mobile-nav-link">Common Questions (FAQ)</a>
+        <div class="mobile-nav-tools">
+          <button type="button" class="mobile-tool-chip" data-open-modal="phq9Modal">PHQ-9 Mood Check</button>
+          <button type="button" class="mobile-tool-chip" data-open-modal="dass21Modal">DASS-21 Stress Check</button>
+        </div>
+        <div class="mobile-nav-actions">
+          <a href="#choose-session" class="btn-sage-primary mobile-drawer-cta">Choose a Session Time &rarr;</a>
+          <a href="https://wa.me/94773369241" target="_blank" rel="noopener noreferrer" class="btn-linen-secondary mobile-drawer-cta js-whatsapp-direct" data-wa-context="general">WhatsApp (+94 77 336 9241)</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -53,11 +77,22 @@
         <div class="hero-content">
           <div class="breath-pill" aria-label="Gentle breathing reminder">
             <span class="breath-halo" aria-hidden="true"></span>
-            <span class="breath-text" id="breathGuideText">Take a slow, gentle breath &mdash; you are in a safe space</span>
+            <span class="breath-text" id="breathGuideText">Breathe in gently &middot; Safe space</span>
           </div>
 
           <span class="eyebrow">A SPACE TO BE HEARD</span>
           <h1 class="hero-title">Your journey begins with a <em>quiet conversation.</em></h1>
+
+          <!-- Mobile-Only Balanced Centered Portrait (Hidden on Desktop) -->
+          <div class="hero-mobile-portrait">
+            <div class="mobile-arch-frame">
+              <img src="assets/hero-portrait.jpg" alt="Welarathna Tharushi — Psychological Counsellor" />
+            </div>
+            <div class="mobile-portrait-badge">
+              <strong>Welarathna Tharushi</strong>
+              <span>Professional Counsellor &middot; SLNIPC</span>
+            </div>
+          </div>
 
           <div class="hero-paragraphs">
             <p>Sometimes, all we need is someone who listens without judgment and understands what we are going through.</p>
@@ -264,17 +299,22 @@
         <div class="about-gallery-col" aria-label="Professional moments gallery">
           <button type="button" class="gallery-frame frame-tall" data-lightbox-src="assets/slnipc-ceremony.jpg" data-lightbox-caption="Sri Lanka National Institute of Professional Counsellors (SLNIPC) — 24th Biennial Certificate Ceremony">
             <img src="assets/slnipc-ceremony.jpg" alt="SLNIPC Certificate Ceremony" loading="lazy" />
-            <span class="frame-label">SLNIPC Professional Counsellor</span>
+            <span class="frame-label">SLNIPC Counsellor</span>
           </button>
 
           <button type="button" class="gallery-frame" data-lightbox-src="assets/symposium-2026.jpg" data-lightbox-caption="Welarathna Tharushi presenting at IMBS Green Campus Research Symposium 2026">
             <img src="assets/symposium-2026.jpg" alt="Research Symposium 2026 Presentation" loading="lazy" />
-            <span class="frame-label">Research Symposium 2026</span>
+            <span class="frame-label">Symposium 2026</span>
           </button>
 
           <button type="button" class="gallery-frame" data-lightbox-src="assets/graduation-portrait.jpg" data-lightbox-caption="BA in Psychology — Academic Convocation">
             <img src="assets/graduation-portrait.jpg" alt="BA in Psychology Convocation" loading="lazy" />
             <span class="frame-label">BA in Psychology</span>
+          </button>
+
+          <button type="button" class="gallery-frame frame-mobile-fourth" data-lightbox-src="assets/calm-sanctuary.jpg" data-lightbox-caption="A quiet, welcoming online space for reflection and healing">
+            <img src="assets/calm-sanctuary.jpg" alt="Warm herbal tea and morning sunlight sanctuary" loading="lazy" />
+            <span class="frame-label">Quiet Sanctuary</span>
           </button>
         </div>
       </div>
