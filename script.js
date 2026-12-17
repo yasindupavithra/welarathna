@@ -389,7 +389,7 @@
         `Hello Tharushi, I would like to book a counselling session (${refId}). Please confirm my booking.`,
         '',
         `*Date:* ${record.dateFullLabel}`,
-        `*Time:* ${record.timeLabel} (40 mins)`,
+        `*Time:* ${record.timeLabel} SLST (UTC+5:30, 40 mins)`,
         `*Fee:* ${formatLKR(record.fee)}`,
         `*Name:* ${record.clientName}`,
         `*WhatsApp:* ${record.clientWhatsApp}`,
