@@ -329,7 +329,7 @@
         <div class="section-heading-center">
           <span class="eyebrow">BEGIN AT YOUR OWN PACE</span>
           <h2 class="serif-heading">Reserve your private session</h2>
-          <p class="section-subtext">Choose an available time below, share your preferred way to connect, and attach your transfer slip to hold your appointment quietly.</p>
+          <p class="section-subtext">Choose a convenient time below, enter your details, and send your booking request to Tharushi on WhatsApp to confirm.</p>
         </div>
 
         <div class="booking-two-col">
@@ -415,7 +415,7 @@
           <div class="calm-panel" id="booking-checkout">
             <div class="step-pill-row">
               <span class="step-number">Step 2</span>
-              <span class="step-caption">Your details &amp; transfer slip</span>
+              <span class="step-caption">Your details &amp; WhatsApp confirmation</span>
             </div>
 
             <!-- Live Selected Session Summary -->
@@ -492,7 +492,7 @@
                   <span class="eyebrow" style="margin:0;">BANK-TRANSFER DETAILS</span>
                   <span class="bank-fee-badge" id="checkoutFeeBadge">Session fee: LKR 3,000</span>
                 </div>
-                <p class="bank-helper">You may transfer to either account below and attach the slip or screenshot:</p>
+                <p class="bank-helper">Transfer to either account below, then attach your slip inside the WhatsApp chat when you send your booking:</p>
 
                 <div class="bank-accounts-grid">
                   <div class="bank-account-card">
@@ -521,23 +521,9 @@
                 </div>
               </div>
 
-              <!-- Receipt Upload -->
-              <div class="form-group">
-                <label for="receiptFile" class="form-label">
-                  Payment slip <span class="label-inline-opt">(optional here — you can send it in the WhatsApp chat)</span>
-                </label>
-                <div class="file-upload-box" id="fileUploadBox">
-                  <input type="file" id="receiptFile" name="receiptFile" accept=".jpg,.jpeg,.png,.webp,.pdf" class="sr-only-file" />
-                  <label for="receiptFile" class="btn-choose-file">Choose File</label>
-                  <span class="file-chosen-name" id="fileChosenName">No file chosen</span>
-                  <button type="button" class="btn-clear-file" id="btnClearFile" hidden aria-label="Remove selected file">&times;</button>
-                </div>
-                <div id="receiptPreviewWrap" class="receipt-preview-wrap" hidden></div>
-              </div>
-
               <label class="checkbox-row">
                 <input type="checkbox" id="confirmReceiptCheck" required />
-                <span>I understand my session is confirmed only after Tharushi replies on WhatsApp.</span>
+                <span>I understand my session is confirmed once Tharushi replies on WhatsApp.</span>
               </label>
 
               <div id="formErrorBanner" class="form-error-banner" role="alert" hidden></div>
@@ -604,9 +590,6 @@
           <button type="button" class="footer-link-btn" data-open-modal="dass21Modal">DASS-21 Check</button>
           <a href="https://wa.me/94773369241" target="_blank" rel="noopener noreferrer" class="js-whatsapp-direct" data-wa-context="general">WhatsApp</a>
           <a href="https://www.facebook.com/share/19oLcMworq/" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <button type="button" class="footer-link-btn footer-admin-trigger" data-open-modal="adminModal">
-            &#9881; Practice Settings
-          </button>
         </div>
         <p class="footer-copy">&copy; <span id="footerYear">2026</span> Tharushi Welarathna Counselling. A quiet, confidential space.</p>
       </div>
@@ -614,7 +597,7 @@
   </footer>
 
   <!-- =========================================================
-       MODALS (PHQ-9, DASS-21, Workshops, Confirmation, Lightbox, Practice Settings)
+       MODALS (PHQ-9, DASS-21, Workshops, Confirmation, Lightbox)
        ========================================================= -->
 
   <!-- 1. PHQ-9 Self-Check Modal -->
@@ -749,53 +732,6 @@
       <button type="button" class="lightbox-close" data-close-modal aria-label="Close image preview">&times;</button>
       <img src="" alt="" id="lightboxImg" class="lightbox-img" />
       <p id="lightboxCaption" class="lightbox-caption"></p>
-    </div>
-  </div>
-
-  <!-- 6. Practice Settings Modal -->
-  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
-    <div class="modal-dialog modal-lg">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow">COUNSELLOR CONFIGURATION</span>
-          <h2 class="modal-title" id="adminTitle">Practice Settings &amp; Reserved Sessions</h2>
-        </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-lead">Adjust your WhatsApp number, session fees, or available schedule mode anytime.</p>
-
-        <div class="admin-grid">
-          <div class="form-group">
-            <label for="cfgWhatsApp" class="form-label">Practice WhatsApp Number</label>
-            <input type="tel" id="cfgWhatsApp" class="form-input" placeholder="+94 77 336 9241" />
-          </div>
-          <div class="form-group">
-            <label for="cfgStandardFee" class="form-label">Standard Session Fee (LKR)</label>
-            <input type="number" id="cfgStandardFee" class="form-input" min="500" step="100" />
-          </div>
-          <div class="form-group">
-            <label for="cfgLateFee" class="form-label">Late-Night After 10 PM Fee (LKR)</label>
-            <input type="number" id="cfgLateFee" class="form-input" min="500" step="100" />
-          </div>
-          <div class="form-group">
-            <label for="cfgScheduleMode" class="form-label">Available Days</label>
-            <select id="cfgScheduleMode" class="form-input">
-              <option value="daily">Every Day (Next 10 Days)</option>
-              <option value="weekends">Weekends Only (Saturdays &amp; Sundays)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="modal-footer-actions" style="margin-bottom: 1.5rem;">
-          <button type="button" class="btn-secondary" id="btnResetSettings">Reset Defaults</button>
-          <button type="button" class="btn-primary-sage" id="btnSaveSettings">Save Settings</button>
-        </div>
-
-        <hr class="form-divider" />
-        <h3 class="panel-heading" style="font-size: 1.2rem; margin-bottom: 0.75rem;">Sessions Held on This Device</h3>
-        <div id="adminBookingsList" class="admin-bookings-list"></div>
-      </div>
     </div>
   </div>
 

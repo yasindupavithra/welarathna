@@ -6,11 +6,11 @@
   'use strict';
 
   // -------------------------------------------------------------------------
-  // 1. Practice Configuration (Editable here OR via Footer -> Practice Settings)
+  // 1. Practice Configuration (Single source of truth)
   // -------------------------------------------------------------------------
-  const DEFAULT_CONFIG = {
+  const config = {
     counsellorName: 'Tharushi Welarathna',
-    whatsappNumber: '+94 77 336 9241', // Official Practice WhatsApp
+    whatsappNumber: '+94 77 336 9241',
     standardFee: 3000,
     lateNightFee: 5000,
     scheduleMode: 'daily', // 'daily' or 'weekends'
@@ -24,54 +24,10 @@
     ]
   };
 
-  const STORAGE_KEYS = {
-    config: 'tw_counselling_config_v3',
-    bookings: 'hw_counselling_bookings_v1'
-  };
-
-  function loadConfig() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.config);
-      if (!raw) return { ...DEFAULT_CONFIG };
-      return { ...DEFAULT_CONFIG, ...JSON.parse(raw) };
-    } catch (_) {
-      return { ...DEFAULT_CONFIG };
-    }
-  }
-
-  function saveConfig(cfg) {
-    try {
-      localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(cfg));
-    } catch (_) {
-      // ignore storage errors
-    }
-  }
-
-  function loadBookings() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.bookings);
-      return raw ? JSON.parse(raw) : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveBookings(list) {
-    try {
-      localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(list));
-    } catch (_) {
-      // ignore storage errors
-    }
-  }
-
-  let config = loadConfig();
-  let bookings = loadBookings();
-
   // Application State
   let availableDates = [];
   let selectedDateIndex = 0;
   let selectedSlot = null; // { dateIso, dateFullLabel, dateShortLabel, slotId, timeLabel }
-  let selectedReceiptFile = null;
 
   // -------------------------------------------------------------------------
   // 2. Formatting & WhatsApp Helpers
@@ -355,75 +311,6 @@
     if (btn) btn.disabled = !ready;
   }
 
-  function setupFileUpload() {
-    const fileInput = document.getElementById('receiptFile');
-    const chosenName = document.getElementById('fileChosenName');
-    const clearBtn = document.getElementById('btnClearFile');
-    const previewWrap = document.getElementById('receiptPreviewWrap');
-
-    if (!fileInput) return;
-
-    function clearSelectedFile() {
-      fileInput.value = '';
-      selectedReceiptFile = null;
-      if (chosenName) chosenName.textContent = 'No file chosen';
-      if (clearBtn) clearBtn.hidden = true;
-      if (previewWrap) {
-        previewWrap.hidden = true;
-        previewWrap.innerHTML = '';
-      }
-      syncSubmitButtonState();
-    }
-
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        clearSelectedFile();
-        return;
-      }
-
-      const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
-      if (!validTypes.includes(file.type) && !/\.(jpe?g|png|webp|pdf)$/i.test(file.name)) {
-        showFormError('Please select a JPG, PNG, WebP image or PDF receipt.');
-        clearSelectedFile();
-        return;
-      }
-
-      if (file.size > 5 * 1024 * 1024) {
-        showFormError('Receipt file exceeds 5 MB. Please upload a smaller image or PDF.');
-        clearSelectedFile();
-        return;
-      }
-
-      hideFormError();
-      selectedReceiptFile = file;
-      const kb = (file.size / 1024).toFixed(0);
-      if (chosenName) chosenName.textContent = `${file.name} (${kb} KB)`;
-      if (clearBtn) clearBtn.hidden = false;
-
-      if (previewWrap) {
-        previewWrap.hidden = false;
-        if (file.type.startsWith('image/')) {
-          const url = URL.createObjectURL(file);
-          previewWrap.innerHTML = `
-            <img src="${url}" alt="Receipt preview" />
-            <span><strong>Receipt attached:</strong> ${escapeHtml(file.name)} &mdash; ready to verify.</span>
-          `;
-        } else {
-          previewWrap.innerHTML = `
-            <span><strong>PDF Receipt attached:</strong> ${escapeHtml(file.name)} (${kb} KB) &mdash; ready to verify.</span>
-          `;
-        }
-      }
-
-      syncSubmitButtonState();
-    });
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', clearSelectedFile);
-    }
-  }
-
   function showFormError(msg) {
     const banner = document.getElementById('formErrorBanner');
     if (!banner) return;
@@ -480,34 +367,27 @@
       }
 
       if (!confirmed) {
-        showFormError('Please tick the confirmation box to verify your transfer receipt.');
+        showFormError('Please tick the confirmation box before sending your booking to WhatsApp.');
         return;
       }
 
       const refId = 'TW-' + Math.floor(100000 + Math.random() * 900000);
       const record = {
         refId,
-        createdAt: new Date().toISOString(),
-        dateIso: selectedSlot.dateIso,
         dateFullLabel: selectedSlot.dateFullLabel,
-        slotId: selectedSlot.slotId,
         timeLabel: selectedSlot.timeLabel,
         fee: config.standardFee,
         clientName: name,
         clientWhatsApp: whatsapp,
         clientEmail: email,
         method,
-        note,
-        receiptName: selectedReceiptFile ? selectedReceiptFile.name : 'Will send on WhatsApp'
+        note
       };
 
-      bookings.unshift(record);
-      saveBookings(bookings);
-
-      // Prepare WhatsApp confirmation message
+      // Prepare clean, well-spaced WhatsApp confirmation message
       const waMsg = [
         `Hello Tharushi, I would like to book a counselling session (${refId}). Please confirm my booking.`,
-        ``,
+        '',
         `*Date:* ${record.dateFullLabel}`,
         `*Time:* ${record.timeLabel} (40 mins)`,
         `*Fee:* ${formatLKR(record.fee)}`,
@@ -516,9 +396,9 @@
         record.clientEmail ? `*Email:* ${record.clientEmail}` : null,
         `*Method:* ${record.method}`,
         record.note ? `*Note:* ${record.note}` : null,
-        ``,
-        `I will send my bank-transfer slip in this chat. Thank you!`
-      ].filter(Boolean).join('\n');
+        '',
+        `I will attach my bank-transfer slip in this chat. Thank you!`
+      ].filter((line) => line !== null).join('\n');
 
       const summaryEl = document.getElementById('bookingSuccessSummary');
       if (summaryEl) {
@@ -527,7 +407,7 @@
           <p style="margin:0 0 0.4rem;"><strong>Session:</strong> ${escapeHtml(record.dateFullLabel)} at ${escapeHtml(record.timeLabel)}</p>
           <p style="margin:0 0 0.4rem;"><strong>Client:</strong> ${escapeHtml(record.clientName)} (${escapeHtml(record.clientWhatsApp)})</p>
           <p style="margin:0 0 0.4rem;"><strong>Platform:</strong> ${escapeHtml(record.method)}</p>
-          <p style="margin:0;"><strong>Receipt:</strong> ${escapeHtml(record.receiptName)}</p>
+          <p style="margin:0;"><strong>Fee:</strong> ${escapeHtml(formatLKR(record.fee))}</p>
         `;
       }
 
@@ -539,10 +419,9 @@
       // Open WhatsApp straight away with all booking details pre-filled for Tharushi
       window.open(waUrl, '_blank', 'noopener');
 
-      // Reset form & refresh calendar so slot shows RESERVED
+      // Reset form cleanly
       selectedSlot = null;
       form.reset();
-      document.getElementById('btnClearFile')?.click();
       generateUpcomingDates();
       renderDateStrip();
       renderTimeSlots();
@@ -802,12 +681,11 @@
   }
 
   // -------------------------------------------------------------------------
-  // 6. Modals, Lightbox, Practice Settings & Direct WhatsApp Triggers
+  // 6. Modals, Lightbox & Direct WhatsApp Triggers
   // -------------------------------------------------------------------------
   function openModal(id) {
     const modal = document.getElementById(id);
     if (!modal) return;
-    if (id === 'adminModal') populateAdminModal();
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -817,48 +695,6 @@
       m.hidden = true;
     });
     document.body.style.overflow = '';
-  }
-
-  function populateAdminModal() {
-    const waInput = document.getElementById('cfgWhatsApp');
-    const stdInput = document.getElementById('cfgStandardFee');
-    const lateInput = document.getElementById('cfgLateFee');
-    const modeSelect = document.getElementById('cfgScheduleMode');
-    const listEl = document.getElementById('adminBookingsList');
-
-    if (waInput) waInput.value = config.whatsappNumber || '';
-    if (stdInput) stdInput.value = config.standardFee;
-    if (lateInput) lateInput.value = config.lateNightFee;
-    if (modeSelect) modeSelect.value = config.scheduleMode;
-
-    if (listEl) {
-      if (!bookings.length) {
-        listEl.innerHTML = `<p style="margin:0;color:var(--text-muted);">No bookings held on this device yet.</p>`;
-      } else {
-        listEl.innerHTML = bookings.map((b, idx) => `
-          <div class="admin-booking-row">
-            <div>
-              <strong>${escapeHtml(b.refId)} &mdash; ${escapeHtml(b.clientName)}</strong> (${escapeHtml(b.clientWhatsApp)})<br/>
-              <span>${escapeHtml(b.dateFullLabel)} at ${escapeHtml(b.timeLabel)} &middot; ${escapeHtml(b.method)} &middot; Receipt: ${escapeHtml(b.receiptName)}</span>
-            </div>
-            <button type="button" class="btn-secondary" data-release-idx="${idx}" style="padding:0.35rem 0.7rem;font-size:0.75rem;">Release slot</button>
-          </div>
-        `).join('');
-
-        listEl.querySelectorAll('[data-release-idx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-release-idx'));
-            bookings.splice(idx, 1);
-            saveBookings(bookings);
-            generateUpcomingDates();
-            renderDateStrip();
-            renderTimeSlots();
-            populateAdminModal();
-            showToast('Slot released back to available.');
-          });
-        });
-      }
-    }
   }
 
   function setupInteractions() {
@@ -1002,52 +838,6 @@
       closeAllModals();
       document.getElementById('choose-session')?.scrollIntoView({ behavior: 'smooth' });
     });
-
-    // Save & Reset Practice Settings
-    document.getElementById('btnSaveSettings')?.addEventListener('click', () => {
-      const wa = document.getElementById('cfgWhatsApp')?.value.trim() || DEFAULT_CONFIG.whatsappNumber;
-      const std = Number(document.getElementById('cfgStandardFee')?.value) || DEFAULT_CONFIG.standardFee;
-      const late = Number(document.getElementById('cfgLateFee')?.value) || DEFAULT_CONFIG.lateNightFee;
-      const mode = document.getElementById('cfgScheduleMode')?.value || 'daily';
-
-      config = {
-        ...config,
-        whatsappNumber: wa,
-        standardFee: std,
-        lateNightFee: late,
-        scheduleMode: mode
-      };
-      saveConfig(config);
-
-      selectedDateIndex = 0;
-      selectedSlot = null;
-      generateUpcomingDates();
-      renderMonthHeader();
-      renderDateStrip();
-      renderTimeSlots();
-      syncSelectedSessionUI();
-      syncDynamicFeeAndPhoneLabels();
-      closeAllModals();
-      showToast('Practice settings saved!');
-    });
-
-    document.getElementById('btnResetSettings')?.addEventListener('click', () => {
-      config = { ...DEFAULT_CONFIG };
-      saveConfig(config);
-      populateAdminModal();
-      generateUpcomingDates();
-      renderMonthHeader();
-      renderDateStrip();
-      renderTimeSlots();
-      syncSelectedSessionUI();
-      syncDynamicFeeAndPhoneLabels();
-      showToast('Restored default practice settings.');
-    });
-
-    // Support URL hash / query shortcut (?admin=1)
-    if (window.location.search.includes('admin=1')) {
-      openModal('adminModal');
-    }
   }
 
   // -------------------------------------------------------------------------
@@ -1097,7 +887,6 @@
     renderTimeSlots();
     syncSelectedSessionUI();
     syncDynamicFeeAndPhoneLabels();
-    setupFileUpload();
     setupBookingForm();
     renderPhq9();
     renderDass21();
