@@ -524,7 +524,7 @@
               <!-- Receipt Upload -->
               <div class="form-group">
                 <label for="receiptFile" class="form-label">
-                  Attach payment receipt <span class="label-inline-opt">(JPG, PNG, WebP or PDF &middot; max 5 MB)</span>
+                  Payment slip <span class="label-inline-opt">(optional here — you can send it in the WhatsApp chat)</span>
                 </label>
                 <div class="file-upload-box" id="fileUploadBox">
                   <input type="file" id="receiptFile" name="receiptFile" accept=".jpg,.jpeg,.png,.webp,.pdf" class="sr-only-file" />
@@ -537,16 +537,16 @@
 
               <label class="checkbox-row">
                 <input type="checkbox" id="confirmReceiptCheck" required />
-                <span>I confirm that this transfer receipt is for the selected session.</span>
+                <span>I understand my session is confirmed only after Tharushi replies on WhatsApp.</span>
               </label>
 
               <div id="formErrorBanner" class="form-error-banner" role="alert" hidden></div>
 
               <button type="submit" class="btn-submit-booking" id="btnSubmitBooking" disabled>
-                Submit Receipt &amp; Hold My Session
+                Send Booking to Tharushi on WhatsApp
               </button>
 
-              <p class="submit-caption">Your slot is quietly held while payment is verified. Confirmation arrives via WhatsApp.</p>
+              <p class="submit-caption">WhatsApp opens with all your booking details filled in. Just tap send, attach your transfer slip, and Tharushi will confirm your session.</p>
             </form>
           </div>
         </div>
@@ -723,15 +723,15 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <span class="eyebrow">SESSION QUIETLY RESERVED</span>
-          <h2 class="modal-title" id="bookingSuccessTitle">Your time slot is being held for you</h2>
+          <span class="eyebrow">BOOKING SENT TO WHATSAPP</span>
+          <h2 class="modal-title" id="bookingSuccessTitle">Almost done — tap send on WhatsApp</h2>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
         <div id="bookingSuccessSummary" class="booking-confirm-card"></div>
         <p class="confirm-next-note">
-          <strong>One gentle final step:</strong> Tap below to send this booking note to Tharushi Welarathna on WhatsApp (+94 77 336 9241) and attach your transfer slip for quick confirmation.
+          <strong>WhatsApp didn't open?</strong> Tap the button below to send your booking details to Tharushi Welarathna (+94 77 336 9241). Attach your transfer slip in the chat and she will confirm your session.
         </p>
         <div class="modal-footer-actions">
           <button type="button" class="btn-secondary" data-close-modal>Close</button>

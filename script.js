@@ -118,11 +118,13 @@
 
   function isPresetUnavailable(dayOffset, slotIdx) {
     // Deterministic realistic busy slots so schedule looks natural
-    return ((dayOffset * 3 + slotIdx * 2) % 5 === 0) || (dayOffset === 0 && slotIdx < 2);
+    // No fake 'booked' slots — every slot is open. Tharushi confirms each booking on WhatsApp.
+    return false;
   }
 
   function isSlotHeld(dateIso, slotId) {
-    return bookings.some((b) => b.dateIso === dateIso && b.slotId === slotId);
+    // Bookings are confirmed manually on WhatsApp, so slots are never blocked locally.
+    return false;
   }
 
   function generateUpcomingDates() {
@@ -349,7 +351,7 @@
     const waVal = document.getElementById('clientWhatsApp')?.value.trim();
     const checked = document.getElementById('confirmReceiptCheck')?.checked;
 
-    const ready = Boolean(selectedSlot && nameVal && waVal && selectedReceiptFile && checked);
+    const ready = Boolean(selectedSlot && nameVal && waVal && checked);
     if (btn) btn.disabled = !ready;
   }
 
@@ -477,11 +479,6 @@
         return;
       }
 
-      if (!selectedReceiptFile) {
-        showFormError('Please attach your bank-transfer payment receipt (JPG, PNG, WebP, or PDF).');
-        return;
-      }
-
       if (!confirmed) {
         showFormError('Please tick the confirmation box to verify your transfer receipt.');
         return;
@@ -501,7 +498,7 @@
         clientEmail: email,
         method,
         note,
-        receiptName: selectedReceiptFile.name
+        receiptName: selectedReceiptFile ? selectedReceiptFile.name : 'Will send on WhatsApp'
       };
 
       bookings.unshift(record);
@@ -509,7 +506,7 @@
 
       // Prepare WhatsApp confirmation message
       const waMsg = [
-        `Hello Tharushi, I have submitted a counselling session booking (${refId}).`,
+        `Hello Tharushi, I would like to book a counselling session (${refId}). Please confirm my booking.`,
         ``,
         `*Date:* ${record.dateFullLabel}`,
         `*Time:* ${record.timeLabel} (40 mins)`,
@@ -519,9 +516,8 @@
         record.clientEmail ? `*Email:* ${record.clientEmail}` : null,
         `*Method:* ${record.method}`,
         record.note ? `*Note:* ${record.note}` : null,
-        `*Receipt File:* ${record.receiptName}`,
         ``,
-        `I am attaching my bank-transfer slip here for verification.`
+        `I will send my bank-transfer slip in this chat. Thank you!`
       ].filter(Boolean).join('\n');
 
       const summaryEl = document.getElementById('bookingSuccessSummary');
@@ -535,10 +531,13 @@
         `;
       }
 
+      const waUrl = buildWhatsAppUrl(waMsg);
       const waBtn = document.getElementById('btnSendBookingToWa');
       if (waBtn) {
-        waBtn.href = buildWhatsAppUrl(waMsg);
+        waBtn.href = waUrl;
       }
+      // Open WhatsApp straight away with all booking details pre-filled for Tharushi
+      window.open(waUrl, '_blank', 'noopener');
 
       // Reset form & refresh calendar so slot shows RESERVED
       selectedSlot = null;
