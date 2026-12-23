@@ -28,6 +28,9 @@
   let availableDates = [];
   let selectedDateIndex = 0;
   let selectedSlot = null; // { dateIso, dateFullLabel, dateShortLabel, slotId, timeLabel }
+  let selectedReceiptFile = null;
+  let liveLockedKeys = new Set(); // "YYYY-MM-DD__HHMM" from /api/slots
+  let isSubmittingBooking = false;
 
   // -------------------------------------------------------------------------
   // 2. Formatting & WhatsApp Helpers
@@ -72,15 +75,29 @@
   const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const MONTHS_UPPER = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
 
-  function isPresetUnavailable(dayOffset, slotIdx) {
-    // Deterministic realistic busy slots so schedule looks natural
-    // No fake 'booked' slots — every slot is open. Tharushi confirms each booking on WhatsApp.
-    return false;
+  function isSlotHeld(dateIso, slotId) {
+    return liveLockedKeys.has(`${dateIso}__${slotId}`);
   }
 
-  function isSlotHeld(dateIso, slotId) {
-    // Bookings are confirmed manually on WhatsApp, so slots are never blocked locally.
-    return false;
+  async function refreshLiveSlots() {
+    try {
+      const res = await fetch('/api/slots', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.locked)) {
+        liveLockedKeys = new Set(data.locked);
+        if (selectedSlot && isSlotHeld(selectedSlot.dateIso, selectedSlot.slotId)) {
+          selectedSlot = null;
+          syncSelectedSessionUI();
+          syncSubmitButtonState();
+        }
+        generateUpcomingDates();
+        renderDateStrip();
+        renderTimeSlots();
+      }
+    } catch (_) {
+      // Offline / static local fallback: keep current slots
+    }
   }
 
   function generateUpcomingDates() {
@@ -104,22 +121,14 @@
         const dd = String(cursor.getDate()).padStart(2, '0');
         const dateIso = `${yyyy}-${mm}-${dd}`;
 
-        const idxInList = list.length;
-        const slots = config.timeSlots.map((s, sIdx) => {
+        const slots = config.timeSlots.map((s) => {
           const held = isSlotHeld(dateIso, s.id);
-          const unavail = !held && isPresetUnavailable(idxInList, sIdx);
           return {
             id: s.id,
             label: s.label,
-            status: held ? 'held' : (unavail ? 'unavailable' : 'available')
+            status: held ? 'held' : 'available'
           };
         });
-
-        // Ensure at least 2 slots remain available if none booked
-        if (!slots.some((s) => s.status === 'available')) {
-          slots[2].status = 'available';
-          slots[4].status = 'available';
-        }
 
         list.push({
           dateIso,
@@ -307,8 +316,120 @@
     const waVal = document.getElementById('clientWhatsApp')?.value.trim();
     const checked = document.getElementById('confirmReceiptCheck')?.checked;
 
-    const ready = Boolean(selectedSlot && nameVal && waVal && checked);
+    const ready = Boolean(!isSubmittingBooking && selectedSlot && nameVal && waVal && selectedReceiptFile && checked);
     if (btn) btn.disabled = !ready;
+  }
+
+  function compressSlipIfNeeded(file) {
+    // Compress large phone camera slip photos smoothly so upload always stays fast and under 4 MB
+    if (!file || !file.type.startsWith('image/') || file.size <= 1200 * 1024) {
+      return Promise.resolve(file);
+    }
+    return new Promise((resolve) => {
+      const img = new Image();
+      const objUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        const maxDim = 1600;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const scale = maxDim / Math.max(width, height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return resolve(file);
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob || blob.size >= file.size) return resolve(file);
+            const cleanName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+            resolve(new File([blob], cleanName, { type: 'image/jpeg' }));
+          },
+          'image/jpeg',
+          0.82
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve(file);
+      };
+      img.src = objUrl;
+    });
+  }
+
+  function setupFileUpload() {
+    const fileInput = document.getElementById('receiptFile');
+    const chosenName = document.getElementById('fileChosenName');
+    const clearBtn = document.getElementById('btnClearFile');
+    const previewWrap = document.getElementById('receiptPreviewWrap');
+
+    if (!fileInput) return;
+
+    function clearSelectedFile() {
+      fileInput.value = '';
+      selectedReceiptFile = null;
+      if (chosenName) chosenName.textContent = 'No file chosen';
+      if (clearBtn) clearBtn.hidden = true;
+      if (previewWrap) {
+        previewWrap.hidden = true;
+        previewWrap.innerHTML = '';
+      }
+      syncSubmitButtonState();
+    }
+
+    fileInput.addEventListener('change', async () => {
+      const rawFile = fileInput.files && fileInput.files[0];
+      if (!rawFile) {
+        clearSelectedFile();
+        return;
+      }
+
+      const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+      if (!validTypes.includes(rawFile.type) && !/\.(jpe?g|png|webp|pdf)$/i.test(rawFile.name)) {
+        showFormError('Please select a JPG, PNG, WebP image or PDF bank slip.');
+        clearSelectedFile();
+        return;
+      }
+
+      const processedFile = await compressSlipIfNeeded(rawFile);
+
+      if (processedFile.size > 4 * 1024 * 1024) {
+        showFormError('Payment slip exceeds 4 MB. Please choose a smaller image or PDF.');
+        clearSelectedFile();
+        return;
+      }
+
+      hideFormError();
+      selectedReceiptFile = processedFile;
+      const kb = Math.max(1, Math.round(processedFile.size / 1024));
+      if (chosenName) chosenName.textContent = `${processedFile.name} (${kb} KB)`;
+      if (clearBtn) clearBtn.hidden = false;
+
+      if (previewWrap) {
+        previewWrap.hidden = false;
+        if (processedFile.type.startsWith('image/')) {
+          const url = URL.createObjectURL(processedFile);
+          previewWrap.innerHTML = `
+            <img src="${url}" alt="Payment slip preview" />
+            <span><strong>Slip attached:</strong> ${escapeHtml(processedFile.name)} &mdash; ready to upload.</span>
+          `;
+        } else {
+          previewWrap.innerHTML = `
+            <span><strong>PDF Slip attached:</strong> ${escapeHtml(processedFile.name)} (${kb} KB) &mdash; ready to upload.</span>
+          `;
+        }
+      }
+
+      syncSubmitButtonState();
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', clearSelectedFile);
+    }
   }
 
   function showFormError(msg) {
@@ -343,7 +464,7 @@
       }
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideFormError();
 
@@ -366,69 +487,163 @@
         return;
       }
 
-      if (!confirmed) {
-        showFormError('Please tick the confirmation box before sending your booking to WhatsApp.');
+      if (!selectedReceiptFile) {
+        showFormError('Please upload your bank-transfer payment slip (JPG, PNG, WebP or PDF).');
         return;
       }
 
-      const refId = 'TW-' + Math.floor(100000 + Math.random() * 900000);
-      const record = {
-        refId,
-        dateFullLabel: selectedSlot.dateFullLabel,
-        timeLabel: selectedSlot.timeLabel,
-        fee: config.standardFee,
-        clientName: name,
-        clientWhatsApp: whatsapp,
-        clientEmail: email,
-        method,
-        note
-      };
-
-      // Prepare clean, well-spaced WhatsApp confirmation message
-      const waMsg = [
-        `Hello Tharushi, I would like to book a counselling session (${refId}). Please confirm my booking.`,
-        '',
-        `*Date:* ${record.dateFullLabel}`,
-        `*Time:* ${record.timeLabel} SLST (UTC+5:30, 40 mins)`,
-        `*Fee:* ${formatLKR(record.fee)}`,
-        `*Name:* ${record.clientName}`,
-        `*WhatsApp:* ${record.clientWhatsApp}`,
-        record.clientEmail ? `*Email:* ${record.clientEmail}` : null,
-        `*Method:* ${record.method}`,
-        record.note ? `*Note:* ${record.note}` : null,
-        '',
-        `I will attach my bank-transfer slip in this chat. Thank you!`
-      ].filter((line) => line !== null).join('\n');
-
-      const summaryEl = document.getElementById('bookingSuccessSummary');
-      if (summaryEl) {
-        summaryEl.innerHTML = `
-          <p style="margin:0 0 0.4rem;"><strong>Booking Ref:</strong> ${escapeHtml(refId)}</p>
-          <p style="margin:0 0 0.4rem;"><strong>Session:</strong> ${escapeHtml(record.dateFullLabel)} at ${escapeHtml(record.timeLabel)}</p>
-          <p style="margin:0 0 0.4rem;"><strong>Client:</strong> ${escapeHtml(record.clientName)} (${escapeHtml(record.clientWhatsApp)})</p>
-          <p style="margin:0 0 0.4rem;"><strong>Platform:</strong> ${escapeHtml(record.method)}</p>
-          <p style="margin:0;"><strong>Fee:</strong> ${escapeHtml(formatLKR(record.fee))}</p>
-        `;
+      if (!confirmed) {
+        showFormError('Please tick the confirmation box to confirm your payment slip.');
+        return;
       }
 
-      const waUrl = buildWhatsAppUrl(waMsg);
-      const waBtn = document.getElementById('btnSendBookingToWa');
-      if (waBtn) {
-        waBtn.href = waUrl;
+      const submitBtn = document.getElementById('btnSubmitBooking');
+      isSubmittingBooking = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Uploading slip & reserving slot...';
       }
-      // Open WhatsApp straight away with all booking details pre-filled for Tharushi
-      window.open(waUrl, '_blank', 'noopener');
 
-      // Reset form cleanly
-      selectedSlot = null;
-      form.reset();
-      generateUpcomingDates();
-      renderDateStrip();
-      renderTimeSlots();
-      syncSelectedSessionUI();
-      syncSubmitButtonState();
+      try {
+        const formData = new FormData();
+        formData.append('dateIso', selectedSlot.dateIso);
+        formData.append('dateFullLabel', selectedSlot.dateFullLabel);
+        formData.append('slotId', selectedSlot.slotId);
+        formData.append('timeLabel', selectedSlot.timeLabel);
+        formData.append('clientName', name);
+        formData.append('clientWhatsApp', whatsapp);
+        formData.append('clientEmail', email);
+        formData.append('method', method);
+        formData.append('note', note);
+        formData.append('receipt', selectedReceiptFile, selectedReceiptFile.name);
 
-      openModal('bookingSuccessModal');
+        const res = await fetch('/api/book', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 409 || data.code === 'SLOT_TAKEN') {
+          showFormError(data.error || 'This time slot was just reserved by someone else. Please pick another open time.');
+          await refreshLiveSlots();
+          document.getElementById('choose-session')?.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        if (!res.ok || !data.ok) {
+          showFormError(data.error || 'Could not save your booking right now. Please try again.');
+          return;
+        }
+
+        const refId = data.refId;
+        const bookedSlot = { ...selectedSlot };
+        liveLockedKeys.add(`${bookedSlot.dateIso}__${bookedSlot.slotId}`);
+
+        const waMsg = [
+          `Hello Tharushi, I have uploaded my bank-transfer slip and reserved a session (${refId}).`,
+          '',
+          `*Date:* ${bookedSlot.dateFullLabel}`,
+          `*Time:* ${bookedSlot.timeLabel} SLST (UTC+5:30, 40 mins)`,
+          `*Fee:* ${formatLKR(data.fee || config.standardFee)}`,
+          `*Name:* ${name}`,
+          `*WhatsApp:* ${whatsapp}`,
+          `*Method:* ${method}`,
+          '',
+          `Please verify my slip on your admin page and confirm. Thank you!`
+        ].join('\n');
+
+        const summaryEl = document.getElementById('bookingSuccessSummary');
+        if (summaryEl) {
+          summaryEl.innerHTML = `
+            <p style="margin:0 0 0.45rem;"><strong>Booking Ref:</strong> <span style="font-family:monospace;font-size:1.02rem;">${escapeHtml(refId)}</span></p>
+            <p style="margin:0 0 0.4rem;"><strong>Status:</strong> Slot Reserved &middot; Pending Payment Verification</p>
+            <p style="margin:0 0 0.4rem;"><strong>Session:</strong> ${escapeHtml(bookedSlot.dateFullLabel)} at ${escapeHtml(bookedSlot.timeLabel)}</p>
+            <p style="margin:0 0 0.4rem;"><strong>Client:</strong> ${escapeHtml(name)} (${escapeHtml(whatsapp)})</p>
+            <p style="margin:0;"><strong>Platform:</strong> ${escapeHtml(method)}</p>
+          `;
+        }
+
+        const waBtn = document.getElementById('btnSendBookingToWa');
+        if (waBtn) {
+          waBtn.href = buildWhatsAppUrl(waMsg);
+        }
+
+        // Reset form & refresh calendar so slot immediately appears Reserved
+        selectedSlot = null;
+        form.reset();
+        document.getElementById('btnClearFile')?.click();
+        generateUpcomingDates();
+        renderDateStrip();
+        renderTimeSlots();
+        syncSelectedSessionUI();
+
+        openModal('bookingSuccessModal');
+      } catch (err) {
+        showFormError('Network error while uploading slip. Please check your connection and try again.');
+      } finally {
+        isSubmittingBooking = false;
+        if (submitBtn) {
+          submitBtn.textContent = 'Submit Slip & Reserve Session';
+        }
+        syncSubmitButtonState();
+      }
+    });
+  }
+
+  function setupStatusLookup() {
+    const form = document.getElementById('statusLookupForm');
+    const input = document.getElementById('statusRefInput');
+    const out = document.getElementById('statusLookupResult');
+    const btn = document.getElementById('btnCheckStatus');
+    if (!form || !input || !out) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ref = input.value.trim().toUpperCase();
+      if (!/^TW-\d{6}$/.test(ref)) {
+        out.className = 'status-lookup-result is-rejected';
+        out.hidden = false;
+        out.textContent = 'Please enter a valid Booking Reference like TW-482910.';
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '...';
+      }
+
+      try {
+        const res = await fetch(`/api/status?ref=${encodeURIComponent(ref)}`, { cache: 'no-store' });
+        const data = await res.json().catch(() => ({}));
+        out.hidden = false;
+
+        if (!res.ok || !data.ok) {
+          out.className = 'status-lookup-result is-rejected';
+          out.textContent = data.error || 'Booking reference not found.';
+          return;
+        }
+
+        const b = data.booking;
+        if (b.status === 'confirmed') {
+          out.className = 'status-lookup-result is-confirmed';
+          out.innerHTML = `<strong>&#10003; Confirmed!</strong> Your session on <strong>${escapeHtml(b.dateFullLabel)}</strong> at <strong>${escapeHtml(b.timeLabel)}</strong> (${escapeHtml(b.method)}) is confirmed.`;
+        } else if (b.status === 'rejected') {
+          out.className = 'status-lookup-result is-rejected';
+          out.innerHTML = `<strong>Cancelled / Released:</strong> Booking ${escapeHtml(b.refId)} was not confirmed. Please contact Tharushi on WhatsApp if you have questions.`;
+        } else {
+          out.className = 'status-lookup-result is-pending';
+          out.innerHTML = `<strong>Pending Payment Verification:</strong> Your slot on <strong>${escapeHtml(b.dateFullLabel)}</strong> at <strong>${escapeHtml(b.timeLabel)}</strong> is being held while Tharushi checks your bank slip.`;
+        }
+      } catch (_) {
+        out.className = 'status-lookup-result is-rejected';
+        out.hidden = false;
+        out.textContent = 'Unable to check status right now. Please try again.';
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Check';
+        }
+      }
     });
   }
 
@@ -887,12 +1102,15 @@
     renderTimeSlots();
     syncSelectedSessionUI();
     syncDynamicFeeAndPhoneLabels();
+    setupFileUpload();
     setupBookingForm();
+    setupStatusLookup();
     renderPhq9();
     renderDass21();
     setupInteractions();
     setupMobileMenu();
     setupBreathingGuide();
+    refreshLiveSlots();
   }
 
   if (document.readyState === 'loading') {

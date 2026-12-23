@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F6F4EE" />
+  <title>Bookings Admin | Tharushi Welarathna</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --surface: #FCFBF8;
+      --linen: #EFECE3;
+      --sage-mist: #E8EFE9;
+      --sage-900: #1F3028;
+      --sage-800: #2C4438;
+      --sage-700: #3B5A4B;
+      --sage-300: #B9CCBF;
+      --clay: #766352;
+      --ink: #23322B;
+      --body: #52625A;
+      --muted: #7B8981;
+      --danger-bg: #F6EAE6;
+      --danger-ink: #843F34;
+      --amber-bg: #F9F2E2;
+      --amber-ink: #7F5B1B;
+      --border: rgba(35, 50, 43, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] { display: none !important; }
+
+    .wrap {
+      width: min(860px, calc(100% - 1.5rem));
+      margin: 0 auto;
+      padding: 1.25rem 0 3.5rem;
+    }
+
+    /* Login Card */
+    .login-shell {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .login-card {
+      width: min(400px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 22px 48px -24px rgba(31, 48, 40, 0.14);
+      text-align: center;
+    }
+
+    .brand-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 0 0 0.2rem;
+      color: var(--sage-900);
+    }
+
+    .sub {
+      margin: 0 0 1.4rem;
+      font-size: 0.84rem;
+      color: var(--body);
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 0.35em;
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 1px solid #DCD7CC;
+      background: var(--bg);
+      color: var(--sage-900);
+      margin-bottom: 0.9rem;
+    }
+
+    .pin-input:focus {
+      outline: none;
+      border-color: var(--sage-700);
+      background: #FFFFFF;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem 1.25rem;
+      background: var(--sage-700);
+      color: #FCFBF8;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--sage-800); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .err-msg {
+      margin: 0 0 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Dashboard Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      border: 1px solid #DCD7CC;
+      background: var(--surface);
+      color: var(--sage-900);
+      border-radius: 999px;
+      padding: 0.48rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0.95rem 1rem;
+    }
+
+    .stat-card.is-highlight {
+      background: var(--amber-bg);
+      border-color: rgba(127, 91, 27, 0.22);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--sage-900);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      border: 1px solid #DCD7CC;
+      background: var(--surface);
+      color: var(--body);
+      border-radius: 999px;
+      padding: 0.52rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.is-active {
+      background: var(--sage-700);
+      border-color: var(--sage-800);
+      color: #FCFBF8;
+    }
+
+    /* Booking Cards */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.2rem 1.25rem;
+      box-shadow: 0 12px 28px -20px rgba(31, 48, 40, 0.14);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .ref-code {
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--sage-900);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-pending { background: var(--amber-bg); color: var(--amber-ink); }
+    .badge-confirmed { background: var(--sage-mist); color: var(--sage-800); }
+    .badge-rejected { background: var(--danger-bg); color: var(--danger-ink); }
+
+    .slot-headline {
+      margin: 0 0 0.45rem;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--sage-900);
+    }
+
+    .meta-lines {
+      margin: 0 0 0.85rem;
+      font-size: 0.85rem;
+      color: var(--body);
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+
+    .note-box {
+      background: var(--bg);
+      border-radius: 11px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.82rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--border);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-slip {
+      border: 1px solid var(--sage-300);
+      background: var(--bg);
+      color: var(--sage-900);
+      border-radius: 12px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-confirm {
+      border: none;
+      background: var(--sage-700);
+      color: #FCFBF8;
+      border-radius: 12px;
+      padding: 0.62rem 1.05rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reject {
+      border: 1px solid #DFC5BC;
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border-radius: 12px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-wa-client {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      background: #1F6F54;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 0.62rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .slip-viewer {
+      margin-top: 0.85rem;
+      padding: 0.75rem;
+      border-radius: 14px;
+      background: var(--linen);
+      text-align: center;
+    }
+
+    .slip-viewer img {
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 10px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* Block Slots Grid */
+    .block-day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+    }
+
+    .block-day-title {
+      margin: 0 0 0.65rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--sage-900);
+    }
+
+    .block-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .block-pill {
+      border-radius: 11px;
+      padding: 0.55rem 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #DCD7CC;
+      background: var(--bg);
+      color: var(--sage-900);
+    }
+
+    .block-pill.is-blocked {
+      background: var(--danger-bg);
+      border-color: #DFC5BC;
+      color: var(--danger-ink);
+    }
+
+    .block-pill.is-booked {
+      background: var(--sage-mist);
+      border-color: var(--sage-300);
+      color: var(--sage-800);
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      background: var(--surface);
+      border-radius: 22px;
+      border: 1px dashed #D8D2C6;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--sage-900);
+      color: #FCFBF8;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      z-index: 900;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+    }
+
+    @media (max-width: 600px) {
+      .block-slots-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-actions > * { flex: 1 1 auto; text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- PIN Login Screen -->
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <h1 class="brand-serif">Tharushi Welarathna</h1>
+      <p class="sub">Private Bookings &amp; Payment Verification</p>
+      <div id="loginError" class="err-msg" hidden></div>
+      <form id="loginForm">
+        <input type="password" inputmode="numeric" id="pinInput" class="pin-input" placeholder="••••••" autocomplete="current-password" required />
+        <button type="submit" id="btnLogin" class="btn-primary">Unlock Dashboard</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin Dashboard -->
+  <main id="dashboardView" class="wrap" hidden>
+    <header class="topbar">
+      <div>
+        <h1 class="brand-serif" style="margin:0;">Session Bookings</h1>
+        <span style="font-size:0.78rem;color:var(--muted);">Verify bank slips &amp; confirm appointments</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btnRefresh" class="btn-ghost">&#8635; Refresh</button>
+        <a href="/" class="btn-ghost">Live Site</a>
+        <button type="button" id="btnLogout" class="btn-ghost">Lock</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Booking summary">
+      <div class="stat-card is-highlight">
+        <span class="stat-label">Pending Slips</span>
+        <span class="stat-val" id="statPending">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Confirmed</span>
+        <span class="stat-val" id="statConfirmed">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total</span>
+        <span class="stat-val" id="statTotal">0</span>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Filter bookings">
+      <button type="button" class="tab-btn is-active" data-tab="pending">Pending Slips</button>
+      <button type="button" class="tab-btn" data-tab="confirmed">Confirmed</button>
+      <button type="button" class="tab-btn" data-tab="all">All Bookings</button>
+      <button type="button" class="tab-btn" data-tab="slots">Block / Unblock Times</button>
+    </nav>
+
+    <section id="bookingsContainer" class="cards-stack"></section>
+    <section id="slotsContainer" class="cards-stack" hidden></section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const TIME_SLOTS = [
+        { id: '1000', label: '10:00 a.m.' },
+        { id: '1130', label: '11:30 a.m.' },
+        { id: '1400', label: '2:00 p.m.' },
+        { id: '1600', label: '4:00 p.m.' },
+        { id: '1830', label: '6:30 p.m.' },
+        { id: '2030', label: '8:30 p.m.' }
+      ];
+
+      let allBookings = [];
+      let blockedKeys = new Set();
+      let bookedKeys = new Set();
+      let currentTab = 'pending';
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.hidden = true; }, 3000);
+      }
+
+      function cleanWaPhone(phone) {
+        const d = String(phone || '').replace(/\D/g, '');
+        if (!d) return '';
+        if (d.startsWith('0') && d.length === 10) return '94' + d.slice(1);
+        return d;
+      }
+
+      function buildClientConfirmWaUrl(b) {
+        const digits = cleanWaPhone(b.clientWhatsApp);
+        const msg = [
+          `Hello ${b.clientName},`,
+          '',
+          `Your payment has been verified and your online counselling session with Tharushi Welarathna is *CONFIRMED*!`,
+          '',
+          `*Booking Ref:* ${b.refId}`,
+          `*Date:* ${b.dateFullLabel}`,
+          `*Time:* ${b.timeLabel} SLST (UTC+5:30, 40 mins)`,
+          `*Platform:* ${b.method}`,
+          '',
+          `Your session link will be shared here shortly before we begin. Looking forward to speaking with you.`
+        ].join('\n');
+        return digits
+          ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      }
+
+      async function checkAuth() {
+        const res = await fetch('/api/admin-auth', { cache: 'no-store' });
+        const data = await res.json().catch(() => ({}));
+        if (data.authenticated) {
+          showDashboard();
+        } else {
+          showLogin();
+        }
+      }
+
+      function showLogin() {
+        document.getElementById('loginView').hidden = false;
+        document.getElementById('dashboardView').hidden = true;
+      }
+
+      async function showDashboard() {
+        document.getElementById('loginView').hidden = true;
+        document.getElementById('dashboardView').hidden = false;
+        await loadData();
+      }
+
+      async function loadData() {
+        const container = document.getElementById('bookingsContainer');
+        container.innerHTML = '<div class="empty-state">Loading live bookings...</div>';
+
+        const res = await fetch('/api/admin-bookings', { cache: 'no-store' });
+        if (res.status === 401) {
+          showLogin();
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!data.ok) {
+          container.innerHTML = '<div class="empty-state">Could not load bookings. Tap Refresh.</div>';
+          return;
+        }
+
+        allBookings = data.bookings || [];
+        blockedKeys = new Set((data.blocked || []).map((x) => `${x.dateIso}__${x.slotId}`));
+        bookedKeys = new Set(
+          allBookings
+            .filter((b) => b.status === 'pending' || b.status === 'confirmed')
+            .map((b) => `${b.dateIso}__${b.slotId}`)
+        );
+
+        const pendingCount = allBookings.filter((b) => b.status === 'pending').length;
+        const confirmedCount = allBookings.filter((b) => b.status === 'confirmed').length;
+
+        document.getElementById('statPending').textContent = String(pendingCount);
+        document.getElementById('statConfirmed').textContent = String(confirmedCount);
+        document.getElementById('statTotal').textContent = String(allBookings.length);
+
+        renderActiveTab();
+      }
+
+      function renderActiveTab() {
+        const bookingsEl = document.getElementById('bookingsContainer');
+        const slotsEl = document.getElementById('slotsContainer');
+
+        if (currentTab === 'slots') {
+          bookingsEl.hidden = true;
+          slotsEl.hidden = false;
+          renderSlotBlocker();
+          return;
+        }
+
+        bookingsEl.hidden = false;
+        slotsEl.hidden = true;
+
+        const filtered = currentTab === 'all'
+          ? allBookings
+          : allBookings.filter((b) => b.status === currentTab);
+
+        if (!filtered.length) {
+          bookingsEl.innerHTML = `<div class="empty-state">No ${currentTab === 'all' ? '' : currentTab + ' '}bookings right now.</div>`;
+          return;
+        }
+
+        bookingsEl.innerHTML = filtered.map((b) => {
+          const badgeClass = b.status === 'confirmed'
+            ? 'badge-confirmed'
+            : b.status === 'rejected'
+              ? 'badge-rejected'
+              : 'badge-pending';
+          const badgeLabel = b.status === 'confirmed'
+            ? 'Confirmed'
+            : b.status === 'rejected'
+              ? 'Rejected'
+              : 'Pending Slip Check';
+          const waConfirmUrl = buildClientConfirmWaUrl(b);
+          const isPdf = b.slipType === 'application/pdf';
+
+          return `
+            <article class="booking-card" data-ref="${esc(b.refId)}">
+              <div class="card-head">
+                <span class="ref-code">${esc(b.refId)}</span>
+                <span class="badge ${badgeClass}">${badgeLabel}</span>
+              </div>
+              <h2 class="slot-headline">${esc(b.dateFullLabel)} &middot; ${esc(b.timeLabel)}</h2>
+              <div class="meta-lines">
+                <div><strong>Client:</strong> ${esc(b.clientName)}</div>
+                <div><strong>WhatsApp:</strong> ${esc(b.clientWhatsApp)}</div>
+                <div><strong>Platform:</strong> ${esc(b.method)} &middot; <strong>Fee:</strong> LKR ${Number(b.fee || 3000).toLocaleString('en-LK')}</div>
+                ${b.clientEmail ? `<div><strong>Email:</strong> ${esc(b.clientEmail)}</div>` : ''}
+              </div>
+              ${b.note ? `<div class="note-box"><strong>Client note:</strong> ${esc(b.note)}</div>` : ''}
+              <div class="card-actions">
+                <button type="button" class="btn-slip" data-view-slip="${esc(b.refId)}" data-is-pdf="${isPdf ? '1' : '0'}">
+                  ${isPdf ? 'Open PDF Slip' : 'View Bank Slip'}
+                </button>
+                ${b.status === 'pending' ? `
+                  <button type="button" class="btn-confirm" data-action="confirm" data-ref="${esc(b.refId)}">&#10003; Confirm Payment</button>
+                  <button type="button" class="btn-reject" data-action="reject" data-ref="${esc(b.refId)}">&#10005; Reject &amp; Free Slot</button>
+                ` : ''}
+                ${b.status === 'confirmed' ? `
+                  <a href="${waConfirmUrl}" target="_blank" rel="noopener noreferrer" class="btn-wa-client">Send WhatsApp Confirmation &rarr;</a>
+                  <button type="button" class="btn-reject" data-action="reject" data-ref="${esc(b.refId)}">Cancel &amp; Free Slot</button>
+                ` : ''}
+              </div>
+              <div class="slip-viewer" id="slip-${esc(b.refId)}" hidden></div>
+            </article>
+          `;
+        }).join('');
+
+        // Wire view slip buttons
+        bookingsEl.querySelectorAll('[data-view-slip]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ref = btn.getAttribute('data-view-slip');
+            const isPdf = btn.getAttribute('data-is-pdf') === '1';
+            const slipUrl = `/api/admin-slip?ref=${encodeURIComponent(ref)}&t=${Date.now()}`;
+            if (isPdf) {
+              window.open(slipUrl, '_blank', 'noopener');
+              return;
+            }
+            const box = document.getElementById(`slip-${ref}`);
+            if (!box) return;
+            if (!box.hidden) {
+              box.hidden = true;
+              return;
+            }
+            box.hidden = false;
+            box.innerHTML = `<img src="${slipUrl}" alt="Bank transfer slip for ${esc(ref)}" />`;
+          });
+        });
+
+        // Wire confirm / reject actions
+        bookingsEl.querySelectorAll('[data-action]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const action = btn.getAttribute('data-action');
+            const refId = btn.getAttribute('data-ref');
+            if (action === 'reject' && !confirm(`Reject/cancel ${refId} and release its time slot back to open?`)) {
+              return;
+            }
+            btn.disabled = true;
+            try {
+              const res = await fetch('/api/admin-bookings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action, refId })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok || !data.ok) {
+                toast(data.error || 'Action failed');
+                btn.disabled = false;
+                return;
+              }
+              toast(action === 'confirm' ? `${refId} confirmed! Tap "Send WhatsApp Confirmation".` : `${refId} released back to Available.`);
+              if (action === 'confirm') {
+                currentTab = 'confirmed';
+                syncTabButtons();
+              }
+              await loadData();
+            } catch (_) {
+              toast('Network error. Please retry.');
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+
+      function renderSlotBlocker() {
+        const slotsEl = document.getElementById('slotsContainer');
+        const days = [];
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        for (let i = 1; i <= 10; i++) {
+          const cur = new Date(d);
+          cur.setDate(cur.getDate() + i);
+          const yyyy = cur.getFullYear();
+          const mm = String(cur.getMonth() + 1).padStart(2, '0');
+          const dd = String(cur.getDate()).padStart(2, '0');
+          days.push({
+            iso: `${yyyy}-${mm}-${dd}`,
+            label: cur.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+          });
+        }
+
+        slotsEl.innerHTML = days.map((day) => {
+          const pills = TIME_SLOTS.map((s) => {
+            const key = `${day.iso}__${s.id}`;
+            if (bookedKeys.has(key)) {
+              return `<button type="button" class="block-pill is-booked" disabled>${s.label} (Booked)</button>`;
+            }
+            const isBlocked = blockedKeys.has(key);
+            return `<button type="button" class="block-pill${isBlocked ? ' is-blocked' : ''}" data-block-date="${day.iso}" data-block-slot="${s.id}" data-is-blocked="${isBlocked ? '1' : '0'}">${s.label}${isBlocked ? ' (Blocked)' : ''}</button>`;
+          }).join('');
+
+          return `
+            <div class="block-day-card">
+              <h3 class="block-day-title">${esc(day.label)}</h3>
+              <div class="block-slots-grid">${pills}</div>
+            </div>
+          `;
+        }).join('');
+
+        slotsEl.querySelectorAll('[data-block-date]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const dateIso = btn.getAttribute('data-block-date');
+            const slotId = btn.getAttribute('data-block-slot');
+            const isBlocked = btn.getAttribute('data-is-blocked') === '1';
+            const action = isBlocked ? 'unblock' : 'block';
+            btn.disabled = true;
+            try {
+              const res = await fetch('/api/admin-bookings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action, dateIso, slotId })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (res.ok && data.ok) {
+                if (action === 'block') blockedKeys.add(`${dateIso}__${slotId}`);
+                else blockedKeys.delete(`${dateIso}__${slotId}`);
+                renderSlotBlocker();
+                toast(action === 'block' ? 'Time slot blocked.' : 'Time slot reopened.');
+              } else {
+                btn.disabled = false;
+                toast(data.error || 'Could not update slot.');
+              }
+            } catch (_) {
+              btn.disabled = false;
+              toast('Network error.');
+            }
+          });
+        });
+      }
+
+      function syncTabButtons() {
+        document.querySelectorAll('[data-tab]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-tab') === currentTab);
+        });
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('loginError');
+        const btn = document.getElementById('btnLogin');
+        const pin = document.getElementById('pinInput').value.trim();
+        err.hidden = true;
+        btn.disabled = true;
+        btn.textContent = 'Checking...';
+        try {
+          const res = await fetch('/api/admin-auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.authenticated) {
+            err.textContent = data.error || 'Incorrect PIN.';
+            err.hidden = false;
+            return;
+          }
+          document.getElementById('pinInput').value = '';
+          showDashboard();
+        } catch (_) {
+          err.textContent = 'Network error. Please retry.';
+          err.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Unlock Dashboard';
+        }
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', async () => {
+        await fetch('/api/admin-auth', { method: 'DELETE' });
+        showLogin();
+      });
+
+      document.getElementById('btnRefresh').addEventListener('click', loadData);
+
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.getAttribute('data-tab');
+          syncTabButtons();
+          renderActiveTab();
+        });
+      });
+
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>

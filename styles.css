@@ -1728,6 +1728,78 @@ textarea {
   color: var(--text-muted);
 }
 
+/* Client Booking Status Tracker */
+.status-lookup-box {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.status-lookup-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sage-800);
+  margin-bottom: 0.55rem;
+}
+
+.status-lookup-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.status-ref-input {
+  flex: 1;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+}
+
+.btn-status-check {
+  border: 1px solid var(--sage-300);
+  background: var(--bg-sage-mist);
+  color: var(--sage-900);
+  border-radius: 12px;
+  padding: 0.62rem 1.05rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-status-check:hover {
+  background: var(--sage-700);
+  color: #FCFBF8;
+  border-color: var(--sage-700);
+}
+
+.status-lookup-result {
+  margin-top: 0.7rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 13px;
+  font-size: 0.83rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-input);
+}
+
+.status-lookup-result.is-confirmed {
+  background: var(--bg-sage-mist);
+  border-color: var(--sage-400);
+  color: var(--sage-900);
+}
+
+.status-lookup-result.is-pending {
+  background: var(--bg-linen);
+  border-color: rgba(118, 99, 82, 0.28);
+  color: var(--text-ink);
+}
+
+.status-lookup-result.is-rejected {
+  background: #F4EAE6;
+  border-color: #DFC5BC;
+  color: #7D4438;
+}
+
 /* ==========================================================================
    SECTION 6: Gentle FAQ & Serene Footer
    ========================================================================== */

@@ -6,5 +6,9 @@
   "scripts": {
     "dev": "node server.js --open",
     "start": "node server.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "@vercel/functions": "^4.0.8"
   }
 }

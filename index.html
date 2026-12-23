@@ -454,7 +454,7 @@
         <div class="section-heading-center">
           <span class="eyebrow">BEGIN AT YOUR OWN PACE</span>
           <h2 class="serif-heading">Reserve your private session</h2>
-          <p class="section-subtext">Choose a convenient time below, enter your details, and send your booking request to Tharushi on WhatsApp to confirm.</p>
+          <p class="section-subtext">Choose an open time below, transfer to either bank account, and upload your payment slip to reserve your slot immediately while Tharushi verifies and confirms.</p>
         </div>
 
         <div class="booking-two-col">
@@ -540,7 +540,7 @@
           <div class="calm-panel" id="booking-checkout">
             <div class="step-pill-row">
               <span class="step-number">Step 2</span>
-              <span class="step-caption">Your details &amp; WhatsApp confirmation</span>
+              <span class="step-caption">Your details &amp; payment slip</span>
             </div>
 
             <!-- Live Selected Session Summary -->
@@ -617,7 +617,7 @@
                   <span class="eyebrow" style="margin:0;">BANK-TRANSFER DETAILS</span>
                   <span class="bank-fee-badge" id="checkoutFeeBadge">Session fee: LKR 3,000</span>
                 </div>
-                <p class="bank-helper">Transfer to either account below, then attach your slip inside the WhatsApp chat when you send your booking:</p>
+                <p class="bank-helper">Transfer to either account below and upload your bank slip or screenshot here to lock your session time:</p>
 
                 <div class="bank-accounts-grid">
                   <div class="bank-account-card">
@@ -646,19 +646,43 @@
                 </div>
               </div>
 
+              <!-- Bank Transfer Receipt Upload (Stored Privately for Verification) -->
+              <div class="form-group">
+                <label for="receiptFile" class="form-label">
+                  Upload payment slip <span class="label-inline-opt">(JPG, PNG, WebP or PDF &middot; required to lock slot)</span>
+                </label>
+                <div class="file-upload-box" id="fileUploadBox">
+                  <input type="file" id="receiptFile" name="receiptFile" accept=".jpg,.jpeg,.png,.webp,.pdf" class="sr-only-file" required />
+                  <label for="receiptFile" class="btn-choose-file">Choose Slip</label>
+                  <span class="file-chosen-name" id="fileChosenName">No file chosen</span>
+                  <button type="button" class="btn-clear-file" id="btnClearFile" hidden aria-label="Remove selected slip">&times;</button>
+                </div>
+                <div id="receiptPreviewWrap" class="receipt-preview-wrap" hidden></div>
+              </div>
+
               <label class="checkbox-row">
                 <input type="checkbox" id="confirmReceiptCheck" required />
-                <span>I understand my session is confirmed once Tharushi replies on WhatsApp.</span>
+                <span>I confirm that this bank-transfer slip is for the selected session.</span>
               </label>
 
               <div id="formErrorBanner" class="form-error-banner" role="alert" hidden></div>
 
               <button type="submit" class="btn-submit-booking" id="btnSubmitBooking" disabled>
-                Send Booking to Tharushi on WhatsApp
+                Submit Slip &amp; Reserve Session
               </button>
 
-              <p class="submit-caption">WhatsApp opens with all your booking details filled in. Just tap send, attach your transfer slip, and Tharushi will confirm your session.</p>
+              <p class="submit-caption">Your chosen slot locks immediately upon upload. Tharushi verifies your slip and confirms your session via WhatsApp.</p>
             </form>
+
+            <!-- Client Booking Status Tracker -->
+            <div class="status-lookup-box">
+              <span class="status-lookup-title">Already booked? Check your confirmation status</span>
+              <form id="statusLookupForm" class="status-lookup-form" novalidate>
+                <input type="text" id="statusRefInput" class="form-input status-ref-input" placeholder="Enter Booking Ref (e.g. TW-482910)" autocomplete="off" />
+                <button type="submit" class="btn-status-check" id="btnCheckStatus">Check</button>
+              </form>
+              <div id="statusLookupResult" class="status-lookup-result" hidden></div>
+            </div>
           </div>
         </div>
       </div>
@@ -831,20 +855,20 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <span class="eyebrow">BOOKING SENT TO WHATSAPP</span>
-          <h2 class="modal-title" id="bookingSuccessTitle">Almost done — tap send on WhatsApp</h2>
+          <span class="eyebrow">SLOT RESERVED &middot; PENDING VERIFICATION</span>
+          <h2 class="modal-title" id="bookingSuccessTitle">Your time slot is now held for you</h2>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
         <div id="bookingSuccessSummary" class="booking-confirm-card"></div>
         <p class="confirm-next-note">
-          <strong>WhatsApp didn't open?</strong> Tap the button below to send your booking details to Tharushi Welarathna (+94 77 336 9241). Attach your transfer slip in the chat and she will confirm your session.
+          Your payment slip has been securely saved and this time slot is locked so no one else can book it. Tap below to send a quick WhatsApp ping to Tharushi so she can verify and confirm even faster.
         </p>
         <div class="modal-footer-actions">
-          <button type="button" class="btn-secondary" data-close-modal>Close</button>
+          <button type="button" class="btn-secondary" data-close-modal>Done</button>
           <a href="https://wa.me/94773369241" target="_blank" rel="noopener noreferrer" class="btn-primary-sage" id="btnSendBookingToWa" style="text-decoration:none;">
-            <span>Send Booking &amp; Slip on WhatsApp &rarr;</span>
+            <span>Notify Tharushi on WhatsApp &rarr;</span>
           </a>
         </div>
       </div>
