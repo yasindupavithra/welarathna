@@ -82,18 +82,36 @@
       color: var(--body);
     }
 
+    .pin-wrap {
+      position: relative;
+      margin-bottom: 0.9rem;
+    }
+
     .pin-input {
       width: 100%;
       text-align: center;
-      letter-spacing: 0.35em;
-      font-size: 1.35rem;
-      font-weight: 700;
-      padding: 0.85rem 1rem;
+      letter-spacing: 0.04em;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.88rem 2.9rem 0.88rem 1rem;
       border-radius: 14px;
       border: 1px solid #DCD7CC;
       background: var(--bg);
       color: var(--sage-900);
-      margin-bottom: 0.9rem;
+    }
+
+    .btn-toggle-pw {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.3rem 0.45rem;
+      cursor: pointer;
     }
 
     .pin-input:focus {
@@ -441,7 +459,10 @@
       <p class="sub">Private Bookings &amp; Payment Verification</p>
       <div id="loginError" class="err-msg" hidden></div>
       <form id="loginForm">
-        <input type="password" inputmode="numeric" id="pinInput" class="pin-input" placeholder="••••••" autocomplete="current-password" required />
+        <div class="pin-wrap">
+          <input type="password" id="pinInput" class="pin-input" placeholder="Enter admin password" autocomplete="current-password" required />
+          <button type="button" id="btnTogglePw" class="btn-toggle-pw" aria-label="Show password">Show</button>
+        </div>
         <button type="submit" id="btnLogin" class="btn-primary">Unlock Dashboard</button>
       </form>
     </div>
@@ -816,7 +837,7 @@
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || !data.authenticated) {
-            err.textContent = data.error || 'Incorrect PIN.';
+            err.textContent = data.error || 'Incorrect password.';
             err.hidden = false;
             return;
           }
@@ -829,6 +850,15 @@
           btn.disabled = false;
           btn.textContent = 'Unlock Dashboard';
         }
+      });
+
+      document.getElementById('btnTogglePw')?.addEventListener('click', () => {
+        const inp = document.getElementById('pinInput');
+        const btn = document.getElementById('btnTogglePw');
+        if (!inp || !btn) return;
+        const showing = inp.type === 'text';
+        inp.type = showing ? 'password' : 'text';
+        btn.textContent = showing ? 'Show' : 'Hide';
       });
 
       document.getElementById('btnLogout').addEventListener('click', async () => {

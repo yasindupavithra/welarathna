@@ -1095,6 +1095,36 @@
     }, 4000);
   }
 
+  function setupSecretAdminTrigger() {
+    // Discreet admin-only entry points (invisible to regular visitors):
+    // 1) Tap the top-left leaf emblem 5 times rapidly
+    // 2) Tap the footer copyright line 3 times rapidly
+    function attachTapTrigger(el, requiredTaps, windowMs) {
+      if (!el) return;
+      let count = 0;
+      let timer = null;
+      el.addEventListener('click', (e) => {
+        count += 1;
+        if (count >= 2) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        clearTimeout(timer);
+        if (count >= requiredTaps) {
+          count = 0;
+          window.location.href = '/admin';
+          return;
+        }
+        timer = setTimeout(() => {
+          count = 0;
+        }, windowMs);
+      });
+    }
+
+    attachTapTrigger(document.querySelector('.brand-leaf'), 5, 2200);
+    attachTapTrigger(document.querySelector('.footer-copy'), 3, 1800);
+  }
+
   function init() {
     generateUpcomingDates();
     renderMonthHeader();
@@ -1110,6 +1140,7 @@
     setupInteractions();
     setupMobileMenu();
     setupBreathingGuide();
+    setupSecretAdminTrigger();
     refreshLiveSlots();
   }
 

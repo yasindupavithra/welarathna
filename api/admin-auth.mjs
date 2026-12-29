@@ -32,7 +32,7 @@ export async function POST(request) {
     if (!submittedPin || !timingSafeEqualStr(submittedPin, expectedPin)) {
       metric('admin.login', 1, { outcome: 'rejected' });
       return Response.json(
-        { ok: false, error: 'Incorrect PIN. Please try again.' },
+        { ok: false, error: 'Incorrect password. Please try again.' },
         { status: 401 }
       );
     }
